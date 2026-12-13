@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainGrid | Maths Basics Terminology Quiz</title>
+<style>
+  :root {
+    --navy-dark: #0B1633;
+    --navy-card: #122147;
+    --navy-border: #1E356B;
+    --yellow: #FFD600;
+    --yellow-hover: #FFE033;
+    --cyan: #00D2FF;
+    --royal: #243E8B;
+    --light-bg: #F3F6FB;
+    --text-dark: #172033;
+    --muted-light: #94A3B8;
+    --muted-dark: #596579;
+    --green: #16A34A;
+    --green-bg: #DCFCE7;
+    --red: #DC2626;
+    --red-bg: #FEE2E2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  body.light-mode {
+    background: var(--light-bg);
+    color: var(--text-dark);
+    background-image: none;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .hide { display: none !important; }
+
+  /* Brand Header */
+  .brand-center {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .logo-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .logo-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #172B5E, #081026);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--yellow);
+  }
+  .brand-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-align: left;
+    line-height: 1.05;
+  }
+  .brand-title span { color: var(--cyan); }
+  .brand-tag {
+    font-size: 12px;
+    color: #CBD5E1;
+    text-align: left;
+  }
+  .ep-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(18, 33, 71, 0.9);
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #E2E8F0;
+    margin-bottom: 10px;
+  }
+  .hero-h1 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .hero-h1 .hl { color: var(--yellow); }
+  .hero-sub {
+    font-size: 14px;
+    color: #93C5FD;
+  }
+
+  /* Lobby Setup Card */
+  .glass-card {
+    background: rgba(18, 33, 71, 0.88);
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(0, 210, 255, 0.08);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #F8FAFC;
+  }
+  .name-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 210, 255, 0.45);
+    background: rgba(11, 22, 51, 0.85);
+    color: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 18px;
+    transition: 0.2s;
+  }
+  .name-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.35);
+  }
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 600px) {
+    .level-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-h1 { font-size: 27px; }
+  }
+  .pill-btn {
+    background: rgba(11, 22, 51, 0.75);
+    border: 1.5px solid #28427B;
+    color: #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s;
+    position: relative;
+  }
+  .pill-btn small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted-light);
+    margin-top: 2px;
+  }
+  .pill-btn.active {
+    border-color: var(--cyan);
+    background: rgba(0, 210, 255, 0.14);
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.3);
+  }
+  .settings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .select-box {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #28427B;
+    background: rgba(11, 22, 51, 0.85);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .rules-strip {
+    background: rgba(11, 22, 51, 0.85);
+    border: 1px solid #233B70;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 12px;
+    color: #CBD5E1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .cta-start {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #FFE033 0%, #FFB800 100%);
+    color: #0B1633;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255, 214, 0, 0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta-start:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(255, 214, 0, 0.55);
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted-light);
+    margin-top: 14px;
+  }
+
+  /* Active Quiz Light Mode */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    padding: 12px 16px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.06);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .top-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .top-brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--royal);
+  }
+  .top-brand-name span { color: #0284C7; }
+  .badges-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .status-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    color: var(--text-dark);
+  }
+  .timer-pill {
+    border-color: var(--yellow);
+    background: #FEFCE8;
+  }
+  .progress-card {
+    background: #FFFFFF;
+    padding: 14px 16px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.05);
+    margin-bottom: 14px;
+  }
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .prog-track {
+    width: 100%;
+    height: 9px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00D2FF, #FFD600);
+    transition: width 0.3s ease;
+  }
+  .q-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 6px 24px rgba(23, 32, 51, 0.07);
+    margin-bottom: 16px;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0284C7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1.5px solid #DCE2ED;
+    background: #F8FAFC;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #EEF2FF;
+    border-color: var(--royal);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #94A3B8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: #14532D;
+  }
+  .opt-btn.correct .opt-circle {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .opt-btn.wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: #7F1D1D;
+  }
+  .opt-btn.wrong .opt-circle {
+    background: var(--red);
+    border-color: var(--red);
+    color: #FFFFFF;
+  }
+
+  /* Quick Explanation & Example Box */
+  .exp-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1.5px solid #BAE6FD;
+    background: linear-gradient(135deg, #FEFCE8 0%, #E0F2FE 100%);
+    color: #0F172A;
+  }
+  .exp-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .exp-rule {
+    font-size: 14px;
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+  .exp-bullets {
+    margin-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .exp-takeaway {
+    text-align: center;
+    font-weight: 800;
+    font-size: 14.5px;
+    color: #1E3A8A;
+    padding-top: 6px;
+    border-top: 1px dashed #93C5FD;
+  }
+  .hint-banner {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #FEF9C3;
+    border: 1px solid #FDE047;
+    font-size: 13.5px;
+    color: #713F12;
+  }
+  .next-cta {
+    width: 100%;
+    padding: 15px;
+    border-radius: 13px;
+    border: none;
+    background: var(--royal);
+    color: var(--yellow);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(36, 62, 139, 0.28);
+  }
+  .next-cta:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .helper-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .helper-links span { cursor: pointer; }
+  .helper-links span:hover { color: var(--royal); text-decoration: underline; }
+
+  /* Score Card & Skill Report (Dark Navy) */
+  .score-ring {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    border: 6px solid var(--cyan);
+    box-shadow: 0 0 26px rgba(0, 210, 255, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 22, 51, 0.9);
+  }
+  .score-pct { font-size: 38px; font-weight: 800; color: #FFFFFF; line-height: 1; }
+  .score-sub { font-size: 12px; color: #CBD5E1; margin-top: 4px; }
+  .ribbon-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #F59E0B, #FFD600, #F59E0B);
+    color: #0B1633;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .mastery-row { margin-bottom: 14px; }
+  .mastery-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .mastery-bar {
+    height: 9px;
+    border-radius: 999px;
+    background: #1E356B;
+    overflow: hidden;
+  }
+  .mastery-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--yellow));
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+  @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-mini {
+    background: rgba(11, 22, 51, 0.85);
+    border: 1px solid #233B70;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-mini small { display: block; font-size: 11px; color: var(--muted-light); }
+  .stat-mini strong { font-size: 16px; color: #FFFFFF; }
+  .wa-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    border: none;
+    background: linear-gradient(90deg, #0284C7, #00D2FF);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .review-item {
+    background: rgba(11, 22, 51, 0.85);
+    border: 1px solid #233B70;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: EXAM STARTING LOBBY -->
+  <div id="lobbyScreen">
+    <div class="brand-center">
+      <div class="logo-row">
+        <div class="logo-badge">π√x²</div>
+        <div>
+          <div class="brand-title">Brain<span>Grid</span></div>
+          <div class="brand-tag">Build Strong Mathematical Thinking</div>
+        </div>
+      </div><br>
+      <div class="ep-pill">POST 01 | EPISODE 01 • VOCABULARY SPECIAL</div>
+      <h1 class="hero-h1">Maths Basics<br><span class="hl">Terminology Quiz</span></h1>
+      <p class="hero-sub">Test &amp; master your mathematical language foundations!</p>
+    </div>
+
+    <div class="glass-card">
+      <label class="field-label" for="studentName">Student Name</label>
+      <input id="studentName" class="name-input" type="text" placeholder="Enter Student Name">
+
+      <label class="field-label">Select Difficulty Level</label>
+      <div class="level-grid" id="levelPills">
+        <button type="button" class="pill-btn active" data-level="basic">Basic<small>30 Questions</small></button>
+        <button type="button" class="pill-btn" data-level="intermediate">Intermediate<small>30 Questions</small></button>
+        <button type="button" class="pill-btn" data-level="advanced">Advanced<small>30 Questions</small></button>
+        <button type="button" class="pill-btn" data-level="adaptive">Adaptive<small>Basic → Advanced</small></button>
+      </div>
+
+      <label class="field-label">Quiz Settings</label>
+      <div class="settings-row">
+        <select id="timeSelect" class="select-box">
+          <option value="10">⏱ 10 Minutes</option>
+          <option value="15">⏱ 15 Minutes</option>
+          <option value="20">⏱ 20 Minutes</option>
+          <option value="30">⏱ 30 Minutes</option>
+          <option value="0">⏱ Unlimited Time</option>
+        </select>
+        <select id="countSelect" class="select-box">
+          <option value="30">❓ 30 Questions (Full Section)</option>
+          <option value="20">❓ 20 Questions</option>
+          <option value="10">❓ 10 Questions</option>
+          <option value="90">❓ All 90 Questions</option>
+        </select>
+      </div>
+
+      <label class="field-label">Quick Exam Rules</label>
+      <div class="rules-strip">
+        <span>🎯 +10 Points per Correct Answer</span>
+        <span>💡 Worked Examples after each Question</span>
+        <span>✅ No Negative Marking</span>
+      </div>
+    </div>
+
+    <button type="button" class="cta-start" onclick="startQuiz()">Start Quiz Now 🚀</button>
+    <div class="footer-note">✏️ Practice Regularly • Build Strong Mathematical Thinking • BrainGrid Academy</div>
+  </div>
+
+  <!-- SCREEN 2: ACTIVE QUIZ SCREEN -->
+  <div id="quizScreen" class="hide">
+    <div class="top-bar">
+      <div class="top-brand">
+        <div class="logo-badge" style="width:38px;height:38px;font-size:14px;">π√x²</div>
+        <div>
+          <div class="top-brand-name">Brain<span>Grid</span></div>
+          <div style="font-size:11px;color:#64748B;">Build Strong Mathematical Thinking</div>
+        </div>
+      </div>
+      <div class="badges-row">
+        <span class="status-pill" id="streakBadge">🔥 0 Streak</span>
+        <span class="status-pill timer-pill" id="timerBadge">⏱ 10:00</span>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="prog-meta">
+        <span id="progLabel">Level 1: Basic • Question 1 of 30</span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="q-card">
+      <div class="topic-tag" id="topicLabel">🎓 ARITHMETIC TERMINOLOGY</div>
+      <div class="q-text" id="qText"></div>
+      <div id="optionsContainer"></div>
+      <div id="hintBox" class="hint-banner hide"></div>
+
+      <div id="expBox" class="exp-box hide">
+        <div class="exp-title">💡 Quick Explanation &amp; Example</div>
+        <div class="exp-rule" id="expRule"></div>
+        <ul class="exp-bullets" id="expBullets"></ul>
+        <div class="exp-takeaway" id="expTakeaway"></div>
+      </div>
+    </div>
+
+    <button type="button" class="next-cta" id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+    <div class="helper-links">
+      <span onclick="skipQuestion()">Skip Question</span> •
+      <span onclick="toggleHint()">Need Hint?</span> •
+      <span onclick="finishQuiz()">Finish Early</span>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: SCORE CARD & SKILL REPORT -->
+  <div id="resultScreen" class="hide">
+    <div class="brand-center">
+      <div class="ep-pill" id="studentBadge">Student • Quiz Completed!</div>
+      <h1 class="hero-h1"><span class="hl">MATHS TERMINOLOGY</span> QUIZ</h1>
+      <p class="hero-sub">✨ Score Card &amp; Skill Report ✨</p>
+    </div>
+
+    <div class="glass-card" style="text-align:center;">
+      <div class="score-ring">
+        <div class="score-pct" id="finalPct">0%</div>
+        <div class="score-sub" id="finalRaw">SCORE: 0/30</div>
+      </div>
+      <div class="ribbon-badge" id="rankTitle">⭐ Math Vocabulary Pro</div>
+      <div style="font-size:13px;color:#CBD5E1;" id="timeSummary">Accuracy: 0% • Time Taken: 0m 0s</div>
+    </div>
+
+    <div class="glass-card">
+      <h3 style="margin-bottom:14px;font-size:16px;">🎯 TOPIC-WISE MASTERY REPORT</h3>
+      <div id="topicBars"></div>
+
+      <div class="stats-grid">
+        <div class="stat-mini"><small>✅ Correct</small><strong id="statCorrect" style="color:#4ADE80;">0</strong></div>
+        <div class="stat-mini"><small>❌ Incorrect</small><strong id="statWrong" style="color:#F87171;">0</strong></div>
+        <div class="stat-mini"><small>🌟 Points</small><strong id="statPoints" style="color:#FFD600;">0</strong></div>
+        <div class="stat-mini"><small>🔥 Best Streak</small><strong id="statStreak" style="color:#38BDF8;">0</strong></div>
+      </div>
+
+      <button type="button" class="cta-start" onclick="downloadReport()">⬇️ Download Certificate &amp; Study Notes</button>
+      <button type="button" class="wa-btn" onclick="shareWhatsApp()">💬 Share Score on WhatsApp</button>
+    </div>
+
+    <div class="glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="font-size:16px;">📋 Review Questions &amp; Explanations</h3>
+        <button type="button" class="pill-btn" style="padding:7px 14px;" onclick="location.reload()">🔄 Retry Quiz</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 90-Question Bank: 30 Basic (level: 'basic'), 30 Intermediate (level: 'intermediate'), 30 Advanced (level: 'advanced')
+const QUESTION_BANK = [
+  // ================= BASIC (30) =================
+  {level:'basic',topic:'Operations & Terms',q:'What is the result of adding two or more numbers called?',opts:['Difference','Sum','Product','Quotient'],ans:1,hint:'Think of the total when combining amounts.',rule:'The result obtained by addition is called the Sum.',bullets:['In 7 + 5 = 12:','7 and 5 are Addends','12 is the Sum'],takeaway:'7 + 5 = 12 → 12 is the Sum'},
+  {level:'basic',topic:'Operations & Terms',q:'In 9 + 6 = 15, what are 9 and 6 called?',opts:['Factors','Addends','Divisors','Minuends'],ans:1,hint:'Numbers being added together share this name.',rule:'The numbers that are added together are called Addends.',bullets:['In 9 + 6 = 15:','9 = First Addend','6 = Second Addend','15 = Sum'],takeaway:'9 + 6 = 15 → 9 and 6 are Addends'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the result of subtraction called?',opts:['Sum','Product','Difference','Remainder'],ans:2,hint:'It measures how far apart two numbers are.',rule:'The answer obtained after subtracting one number from another is the Difference.',bullets:['In 18 − 5 = 13:','18 = Minuend','5 = Subtrahend','13 = Difference'],takeaway:'18 − 5 = 13 → 13 is the Difference'},
+  {level:'basic',topic:'Operations & Terms',q:'In 25 − 9 = 16, what is 25 called?',opts:['Subtrahend','Difference','Minuend','Addend'],ans:2,hint:'It is the starting number from which we subtract.',rule:'The number from which another number is subtracted is called the Minuend.',bullets:['In 25 − 9 = 16:','25 = Minuend (starting value)','9 = Subtrahend (amount taken away)','16 = Difference'],takeaway:'25 − 9 = 16 → 25 is the Minuend'},
+  {level:'basic',topic:'Operations & Terms',q:'In 25 − 9 = 16, what is 9 called?',opts:['Minuend','Subtrahend','Multiplier','Divisor'],ans:1,hint:'This is the number being subtracted.',rule:'The number that is subtracted from the minuend is called the Subtrahend.',bullets:['In 25 − 9 = 16:','25 = Minuend','9 = Subtrahend','16 = Difference'],takeaway:'25 − 9 = 16 → 9 is the Subtrahend'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the result of multiplication called?',opts:['Quotient','Sum','Product','Factor'],ans:2,hint:'Factories produce goods; multiplication produces this.',rule:'The result of multiplying two or more numbers is called the Product.',bullets:['In 6 × 4 = 24:','6 and 4 are Factors','24 is the Product'],takeaway:'6 × 4 = 24 → 24 is the Product'},
+  {level:'basic',topic:'Operations & Terms',q:'In 8 × 7 = 56, what are 8 and 7 called?',opts:['Addends','Factors','Dividends','Remainders'],ans:1,hint:'Numbers multiplied together to get a product.',rule:'Numbers that are multiplied together to give a product are called Factors.',bullets:['In 8 × 7 = 56:','8 = Factor','7 = Factor','56 = Product'],takeaway:'8 × 7 = 56 → 8 and 7 are Factors'},
+  {level:'basic',topic:'Division & Fractions',q:'In 42 ÷ 6 = 7, what is 42 called?',opts:['Divisor','Dividend','Quotient','Remainder'],ans:1,hint:'It is the total amount being divided.',rule:'The number being divided is called the Dividend.',bullets:['In 42 ÷ 6 = 7:','42 = Dividend (total being divided)','6 = Divisor (number of equal parts)','7 = Quotient (answer)'],takeaway:'42 ÷ 6 = 7 → 42 is the Dividend'},
+  {level:'basic',topic:'Division & Fractions',q:'In 42 ÷ 6 = 7, what is 6 called?',opts:['Dividend','Quotient','Divisor','Product'],ans:2,hint:'The number that divides the dividend.',rule:'The number by which the dividend is divided is called the Divisor.',bullets:['In 42 ÷ 6 = 7:','42 = Dividend','6 = Divisor','7 = Quotient'],takeaway:'42 ÷ 6 = 7 → 6 is the Divisor'},
+  {level:'basic',topic:'Division & Fractions',q:'In 42 ÷ 6 = 7, what is 7 called?',opts:['Quotient','Remainder','Factor','Minuend'],ans:0,hint:'It is the final answer of a division operation.',rule:'The result obtained when one number is divided by another is the Quotient.',bullets:['In 42 ÷ 6 = 7:','42 = Dividend','6 = Divisor','7 = Quotient'],takeaway:'42 ÷ 6 = 7 → 7 is the Quotient'},
+  {level:'basic',topic:'Division & Fractions',q:'In 17 ÷ 5 = 3 with 2 left over, what is 2 called?',opts:['Quotient','Divisor','Remainder','Subtrahend'],ans:2,hint:'The leftover part after equal grouping.',rule:'The amount left over after division when the divisor does not divide evenly is the Remainder.',bullets:['In 17 ÷ 5:','5 × 3 = 15','17 − 15 = 2 (Remainder)'],takeaway:'17 = (5 × 3) + 2 → 2 is the Remainder'},
+  {level:'basic',topic:'Operations & Terms',q:'How many single-digit symbols (digits) exist in the base-10 number system?',opts:['9','10','11','Infinite'],ans:1,hint:'Count from 0 up to 9.',rule:'There are 10 digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, and 9.',bullets:['0 through 9 = 10 digits total','All larger numbers are formed using these 10 digits'],takeaway:'Digits = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} → 10 digits'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the Face Value of 7 in the number 4,782?',opts:['700','70','7','7,000'],ans:2,hint:'Face value is the digit itself regardless of position.',rule:'The Face Value of a digit is always the digit itself, independent of its place.',bullets:['In 4,782:','Face value of 7 = 7','Place value of 7 = 7 × 100 = 700'],takeaway:'Face Value of 7 in 4,782 → 7'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the Place Value of 5 in the number 3,549?',opts:['5','50','500','5,000'],ans:2,hint:'5 sits in the hundreds column.',rule:'Place Value = Face Value × Value of the Position.',bullets:['In 3,549:','5 is in the Hundreds place','5 × 100 = 500'],takeaway:'Place Value of 5 in 3,549 → 500'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the Successor of 99?',opts:['98','99','100','101'],ans:2,hint:'Successor means the number immediately after (+1).',rule:'The Successor of a whole number is found by adding 1 (n + 1).',bullets:['Given number = 99','Successor = 99 + 1 = 100'],takeaway:'Successor of 99 → 99 + 1 = 100'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the Predecessor of 500?',opts:['501','499','490','400'],ans:1,hint:'Predecessor means the number immediately before (−1).',rule:'The Predecessor of a whole number is found by subtracting 1 (n − 1).',bullets:['Given number = 500','Predecessor = 500 − 1 = 499'],takeaway:'Predecessor of 500 → 500 − 1 = 499'},
+  {level:'basic',topic:'Operations & Terms',q:'Numbers that follow each other continuously in order without gaps (like 14, 15, 16) are called:',opts:['Prime numbers','Consecutive numbers','Reciprocals','Factors'],ans:1,hint:'Each number increases by 1 from the previous.',rule:'Consecutive numbers follow each other in uninterrupted order from smallest to largest.',bullets:['Example: 14, 15, 16','Difference between adjacent terms is always 1'],takeaway:'14, 15, 16 → Consecutive Numbers'},
+  {level:'basic',topic:'Operations & Terms',q:'Which symbol stands for "is not equal to"?',opts:['≈','≠','≤','±'],ans:1,hint:'An equals sign with a slash through it.',rule:'The symbol ≠ denotes that two values are not equal.',bullets:['5 + 2 ≠ 8 (7 is not equal to 8)','= means equal to'],takeaway:'≠ → Not Equal To'},
+  {level:'basic',topic:'Operations & Terms',q:'Which symbol means "less than or equal to"?',opts:['<','>','≤','≥'],ans:2,hint:'Combines < with a horizontal bar underneath.',rule:'The symbol ≤ means a value is either smaller than or equal to another value.',bullets:['x ≤ 10 means x can be 10 or any number below 10'],takeaway:'≤ → Less Than or Equal To'},
+  {level:'basic',topic:'Operations & Terms',q:'Which operation is defined as "repeated addition" of the same number?',opts:['Subtraction','Division','Multiplication','Estimation'],ans:2,hint:'5 + 5 + 5 is the same as 3 × 5.',rule:'Multiplication is a shortcut for adding equal groups repeatedly.',bullets:['4 + 4 + 4 = 12','3 groups of 4 = 3 × 4 = 12'],takeaway:'4 + 4 + 4 = 3 × 4 → Multiplication'},
+  {level:'basic',topic:'Division & Fractions',q:'Which operation is defined as "repeated subtraction" or equal sharing?',opts:['Addition','Multiplication','Division','Rounding'],ans:2,hint:'15 − 5 − 5 − 5 = 0 takes 3 steps.',rule:'Division splits a total into equal groups and corresponds to repeated subtraction.',bullets:['15 ÷ 5 = 3','Subtracting 5 three times from 15 reaches 0'],takeaway:'15 ÷ 5 = 3 → Division'},
+  {level:'basic',topic:'Division & Fractions',q:'In the fraction 3/8, what is the top number 3 called?',opts:['Denominator','Numerator','Quotient','Divisor'],ans:1,hint:'North = Numerator (top), Down = Denominator (bottom).',rule:'The Numerator is the top number in a fraction showing how many parts are taken.',bullets:['In 3/8:','3 = Numerator (parts counted)','8 = Denominator (total equal parts)'],takeaway:'3/8 → 3 is the Numerator'},
+  {level:'basic',topic:'Division & Fractions',q:'In the fraction 3/8, what is the bottom number 8 called?',opts:['Numerator','Multiplier','Denominator','Minuend'],ans:2,hint:'D stands for Down (bottom number).',rule:'The Denominator is the bottom number showing into how many equal parts the whole is divided.',bullets:['In 3/8:','3 = Numerator','8 = Denominator'],takeaway:'3/8 → 8 is the Denominator'},
+  {level:'basic',topic:'Word Twists & Traps',q:'How do you write "Add 7 and 12" as a mathematical expression?',opts:['12 − 7','7 + 12','7 × 12','12 ÷ 7'],ans:1,hint:'"Add" translates directly to +.',rule:'The word "Add" signals addition (+).',bullets:['"Add 7 and 12" → 7 + 12 = 19'],takeaway:'Add 7 and 12 → 7 + 12'},
+  {level:'basic',topic:'Word Twists & Traps',q:'Which mathematical expression matches "Twice a number n"?',opts:['n + 2','n ÷ 2','2n','n − 2'],ans:2,hint:'"Twice" means 2 times.',rule:'Twice means multiplying by 2 (2 × n or 2n).',bullets:['If n = 5, twice of 5 = 2 × 5 = 10'],takeaway:'Twice of n → 2n'},
+  {level:'basic',topic:'Word Twists & Traps',q:'Which mathematical expression matches "Triple of 9"?',opts:['9 + 3','3 × 9','9 ÷ 3','9 − 3'],ans:1,hint:'"Triple" means 3 times.',rule:'Triple means multiplying a quantity by 3.',bullets:['Triple of 9 = 3 × 9 = 27'],takeaway:'Triple of 9 → 3 × 9'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the Additive Identity in arithmetic?',opts:['1','−1','0','10'],ans:2,hint:'Adding this number leaves any number unchanged.',rule:'Zero (0) is the Additive Identity because a + 0 = a.',bullets:['14 + 0 = 14','0 + 29 = 29'],takeaway:'a + 0 = a → Additive Identity is 0'},
+  {level:'basic',topic:'Operations & Terms',q:'What is the Multiplicative Identity in arithmetic?',opts:['0','1','−1','2'],ans:1,hint:'Multiplying by this number leaves any value unchanged.',rule:'One (1) is the Multiplicative Identity because a × 1 = a.',bullets:['19 × 1 = 19','1 × 85 = 85'],takeaway:'a × 1 = a → Multiplicative Identity is 1'},
+  {level:'basic',topic:'Division & Fractions',q:'Every whole number greater than 1 is a ______ of itself.',opts:['Proper fraction','Factor and Multiple','Remainder','Predecessor'],ans:1,hint:'7 × 1 = 7, so 7 divides 7 and is 1 times 7.',rule:'Every non-zero number is both a factor of itself and a multiple of itself.',bullets:['7 ÷ 7 = 1 (7 is a factor of 7)','7 × 1 = 7 (7 is a multiple of 7)'],takeaway:'n × 1 = n → Both Factor & Multiple'},
+  {level:'basic',topic:'Word Twists & Traps',q:'What does the phrase "Product of 4 and 9" mean?',opts:['4 + 9','9 − 4','4 × 9','9 ÷ 4'],ans:2,hint:'Product is the result of multiplication.',rule:'"Product of a and b" means a × b.',bullets:['Product of 4 and 9 = 4 × 9 = 36'],takeaway:'Product of 4 and 9 → 4 × 9 = 36'},
+
+  // ================= INTERMEDIATE (30) =================
+  {level:'intermediate',topic:'Word Twists & Traps',q:'Which expression correctly represents "Subtract 9 from 5"?',opts:['9 − 5','5 − 9','9 + 5','5 ÷ 9'],ans:1,hint:'Watch the word "from" — start with the number after "from".',rule:'"Subtract A from B" always means B − A, NOT A − B.',bullets:['Start with 5 (the number after "from")','Take away 9 → 5 − 9 = −4'],takeaway:'Subtract 9 from 5 → 5 − 9'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'Which expression correctly represents "6 less than x"?',opts:['6 − x','x − 6','6 < x','x + 6'],ans:1,hint:'"Less than" (without "is") reverses the order.',rule:'"A less than B" translates to B − A.',bullets:['If x = 20, 6 less than 20 is 20 − 6 = 14','So "6 less than x" = x − 6'],takeaway:'6 less than x → x − 6'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'How is "Divide 6 by 12" written mathematically?',opts:['12 ÷ 6','6 ÷ 12','12 − 6','6 × 12'],ans:1,hint:'The first number mentioned is the dividend.',rule:'"Divide A by B" means A is the dividend and B is the divisor (A ÷ B).',bullets:['6 is divided into 12 parts','6 ÷ 12 = 0.5'],takeaway:'Divide 6 by 12 → 6 ÷ 12'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'How is "Divide 6 into 12" written mathematically?',opts:['6 ÷ 12','12 ÷ 6','6 − 12','12 × 6'],ans:1,hint:'"Into" puts 6 inside 12 (how many 6s go into 12).',rule:'"Divide A into B" asks how many times A goes into B, which equals B ÷ A.',bullets:['6 goes into 12 two times','12 ÷ 6 = 2'],takeaway:'Divide 6 into 12 → 12 ÷ 6'},
+  {level:'intermediate',topic:'Operations & Terms',q:'Which two basic arithmetic operations are NOT commutative?',opts:['Addition & Multiplication','Subtraction & Division','Addition & Subtraction','Multiplication & Division'],ans:1,hint:'Swapping order changes the answer for these two.',rule:'Commutative property holds for + and ×, but fails for − and ÷.',bullets:['8 − 3 = 5, whereas 3 − 8 = −5 (not equal)','12 ÷ 4 = 3, whereas 4 ÷ 12 = 1/3 (not equal)'],takeaway:'a − b ≠ b − a and a ÷ b ≠ b ÷ a'},
+  {level:'intermediate',topic:'Operations & Terms',q:'What are "Inverse Operations" in mathematics?',opts:['Operations with the same symbol','Operations that undo each other','Operations using only zero','Operations with fractions'],ans:1,hint:'Addition undoes subtraction; multiplication undoes division.',rule:'Inverse operations reverse the effect of each other.',bullets:['+ and − are inverses: (10 + 4) − 4 = 10','× and ÷ are inverses: (6 × 3) ÷ 3 = 6'],takeaway:'+ ↔ − and × ↔ ÷ are Inverse Operations'},
+  {level:'intermediate',topic:'Division & Fractions',q:'According to the Division Algorithm, Dividend equals:',opts:['Divisor × Remainder + Quotient','Divisor × Quotient + Remainder','Quotient × Remainder − Divisor','Divisor + Quotient + Remainder'],ans:1,hint:'Check with 17 ÷ 5 = 3 remainder 2.',rule:'Dividend = (Divisor × Quotient) + Remainder.',bullets:['Example: 17 ÷ 5 → Quotient = 3, Remainder = 2','(5 × 3) + 2 = 15 + 2 = 17 (Dividend)'],takeaway:'Dividend = (Divisor × Quotient) + Remainder'},
+  {level:'intermediate',topic:'Division & Fractions',q:'If Divisor = 9, Quotient = 7, and Remainder = 4, what is the Dividend?',opts:['63','67','70','58'],ans:1,hint:'Multiply divisor and quotient, then add remainder.',rule:'Use Dividend = (Divisor × Quotient) + Remainder.',bullets:['Divisor × Quotient = 9 × 7 = 63','Add Remainder: 63 + 4 = 67'],takeaway:'(9 × 7) + 4 = 67'},
+  {level:'intermediate',topic:'Division & Fractions',q:'What is the Reciprocal (multiplicative inverse) of 5/8?',opts:['−5/8','8/5','5/8','1/8'],ans:1,hint:'Flip the numerator and denominator.',rule:'The reciprocal of a/b is b/a, and their product is always 1.',bullets:['Flip 5/8 → 8/5','Check: (5/8) × (8/5) = 40/40 = 1'],takeaway:'Reciprocal of 5/8 → 8/5'},
+  {level:'intermediate',topic:'Operations & Terms',q:'What is the Additive Inverse of −13?',opts:['−13','0','13','1/13'],ans:2,hint:'The number that adds to −13 to make 0.',rule:'The additive inverse of a number n is −n, so n + (−n) = 0.',bullets:['Given: −13','−13 + 13 = 0'],takeaway:'Additive Inverse of −13 → +13'},
+  {level:'intermediate',topic:'Operations & Terms',q:'Which property is illustrated by 4 × (7 + 3) = (4 × 7) + (4 × 3)?',opts:['Commutative Property','Associative Property','Distributive Property','Identity Property'],ans:2,hint:'The outside factor 4 is distributed to both terms inside.',rule:'The Distributive Property multiplies a single term across terms inside parentheses.',bullets:['4 × (7 + 3) = 4 × 10 = 40','(4 × 7) + (4 × 3) = 28 + 12 = 40'],takeaway:'a(b + c) = ab + ac → Distributive Property'},
+  {level:'intermediate',topic:'Operations & Terms',q:'In algebra, why is a dot (·) or parentheses used instead of × for multiplication?',opts:['Because × means division','To avoid confusion with the variable x','Because × is only for fractions','To save space'],ans:1,hint:'Think about how 3 × x looks when written quickly.',rule:'The cross symbol × looks like the letter x, so algebra uses ·, *, or parentheses.',bullets:['Instead of 3 × x, write 3x or 3(x)'],takeaway:'3 × x → written as 3x or 3·x'},
+  {level:'intermediate',topic:'Operations & Terms',q:'What is the difference between the Place Value and Face Value of 6 in 8,642?',opts:['594','600','54','606'],ans:0,hint:'Place value is 600; face value is 6.',rule:'Subtract the Face Value from the Place Value.',bullets:['Place Value of 6 = 600','Face Value of 6 = 6','Difference = 600 − 6 = 594'],takeaway:'600 − 6 = 594'},
+  {level:'intermediate',topic:'Operations & Terms',q:'What is the sum of the Predecessor and Successor of any integer n?',opts:['2n + 1','2n − 1','2n','n²'],ans:2,hint:'Try n = 10: predecessor is 9, successor is 11.',rule:'(n − 1) + (n + 1) = 2n.',bullets:['Let n = 10','Predecessor = 9, Successor = 11','9 + 11 = 20 = 2(10)'],takeaway:'(n − 1) + (n + 1) = 2n'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'Translate: "5 is added to 3 times a number y".',opts:['5(3 + y)','3y + 5','3(y + 5)','5y + 3'],ans:1,hint:'First form "3 times y", then add 5.',rule:'"3 times y" is 3y; adding 5 gives 3y + 5.',bullets:['Step 1: 3 times y → 3y','Step 2: Add 5 → 3y + 5'],takeaway:'3y + 5'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'Translate: "Diminish 19 by 7".',opts:['7 − 19','19 − 7','19 ÷ 7','19 + 7'],ans:1,hint:'Diminish means to reduce or decrease.',rule:'"Diminish A by B" means start with A and subtract B (A − B).',bullets:['Start with 19, reduce by 7','19 − 7 = 12'],takeaway:'Diminish 19 by 7 → 19 − 7'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'Translate: "Deduct 15 from 40".',opts:['15 − 40','40 − 15','40 ÷ 15','15 + 40'],ans:1,hint:'Deduct means subtract; "from 40" puts 40 first.',rule:'"Deduct A from B" means B − A.',bullets:['40 − 15 = 25'],takeaway:'Deduct 15 from 40 → 40 − 15 = 25'},
+  {level:'intermediate',topic:'Division & Fractions',q:'For a positive divisor d and remainder r, which condition must ALWAYS be true?',opts:['r > d','r = d','0 ≤ r < d','r < 0'],ans:2,hint:'Remainder cannot be equal to or larger than the divisor.',rule:'The remainder must be non-negative and strictly less than the divisor.',bullets:['If divisor d = 6, valid remainders are 0, 1, 2, 3, 4, 5','Remainder can never be 6 or higher'],takeaway:'0 ≤ Remainder < Divisor'},
+  {level:'intermediate',topic:'Division & Fractions',q:'Which statement correctly compares Factors and Multiples of 12?',opts:['12 has infinite factors and finite multiples','12 has finite factors and infinite multiples','Factors are larger than 12','Multiples are smaller than 12'],ans:1,hint:'List factors (1,2,3,4,6,12) vs multiples (12,24,36...).',rule:'Factors of a positive integer are finite (≤ n), while multiples are infinite (≥ n).',bullets:['Factors of 12: {1, 2, 3, 4, 6, 12} → 6 factors','Multiples of 12: {12, 24, 36, 48, ...} → Infinite'],takeaway:'Factors = Finite | Multiples = Infinite'},
+  {level:'intermediate',topic:'Operations & Terms',q:'What is the general name for the numbers on which a mathematical operator acts?',opts:['Operators','Operands','Coefficients','Exponents'],ans:1,hint:'In 8 + 3, "+" is the operator; 8 and 3 are these.',rule:'Operands are the input values operated on by an operator.',bullets:['In 8 + 3:','+ is the Operator','8 and 3 are Operands'],takeaway:'8 + 3 → 8, 3 are Operands; + is Operator'},
+  {level:'intermediate',topic:'Operations & Terms',q:'A mathematical statement with an equals sign (=) showing two expressions have the same value is an:',opts:['Inequality','Expression','Equation','Operand'],ans:2,hint:'"Equa-" comes from equal.',rule:'An Equation asserts equality between two expressions using =.',bullets:['3x + 2 = 11 is an Equation','3x + 2 alone is an Expression'],takeaway:'Has "=" → Equation | No "=" → Expression'},
+  {level:'intermediate',topic:'Operations & Terms',q:'Which symbol means "approximately equal to"?',opts:['≠','≈','≡','≤'],ans:1,hint:'Wavy equals sign used for rounded values.',rule:'The symbol ≈ indicates an approximate value.',bullets:['π ≈ 3.14'],takeaway:'≈ → Approximately Equal To'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'What does "Quotient of 36 and 4" equal?',opts:['32','40','9','144'],ans:2,hint:'Quotient means divide the first number by the second.',rule:'"Quotient of A and B" means A ÷ B.',bullets:['36 ÷ 4 = 9'],takeaway:'Quotient of 36 and 4 → 36 ÷ 4 = 9'},
+  {level:'intermediate',topic:'Operations & Terms',q:'If the Minuend and Subtrahend are equal, what is the Difference?',opts:['1','The number itself','0','Undefined'],ans:2,hint:'Try 15 − 15.',rule:'When Minuend = Subtrahend, a − a = 0.',bullets:['15 − 15 = 0'],takeaway:'Minuend = Subtrahend → Difference = 0'},
+  {level:'intermediate',topic:'Division & Fractions',q:'If Dividend = Divisor (and neither is 0), what is the Quotient?',opts:['0','1','2','Undefined'],ans:1,hint:'Try 19 ÷ 19.',rule:'Any non-zero number divided by itself gives a quotient of 1.',bullets:['19 ÷ 19 = 1'],takeaway:'a ÷ a = 1 (for a ≠ 0)'},
+  {level:'intermediate',topic:'Division & Fractions',q:'When Dividend = 0 and Divisor = 14, what is the Quotient?',opts:['14','0','1','Undefined'],ans:1,hint:'0 apples shared among 14 friends.',rule:'Zero divided by any non-zero number is always 0.',bullets:['0 ÷ 14 = 0 (since 14 × 0 = 0)'],takeaway:'0 ÷ 14 = 0'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'Which expression represents "Half of the sum of a and b"?',opts:['a/2 + b','(a + b) / 2','2(a + b)','a + b/2'],ans:1,hint:'First find the sum (a + b), then divide by 2.',rule:'Group the sum in parentheses before taking half.',bullets:['Sum of a and b = (a + b)','Half of it = (a + b) / 2'],takeaway:'(a + b) / 2'},
+  {level:'intermediate',topic:'Operations & Terms',q:'Consecutive even numbers (like 8, 10, 12) always differ by:',opts:['1','2','3','4'],ans:1,hint:'10 − 8 = ? and 12 − 10 = ?',rule:'Each consecutive even (or odd) integer increases by 2.',bullets:['8, 8+2=10, 8+4=12'],takeaway:'Consecutive even integers: n, n+2, n+4'},
+  {level:'intermediate',topic:'Operations & Terms',q:'Which property says (2 + 3) + 4 = 2 + (3 + 4)?',opts:['Commutative','Associative','Distributive','Inverse'],ans:1,hint:'Grouping (parentheses) shifts without changing order.',rule:'The Associative Property allows regrouping addends or factors without changing the result.',bullets:['(2 + 3) + 4 = 5 + 4 = 9','2 + (3 + 4) = 2 + 7 = 9'],takeaway:'(a + b) + c = a + (b + c) → Associative'},
+  {level:'intermediate',topic:'Word Twists & Traps',q:'"Excess of 50 over 32" translates to which operation?',opts:['50 + 32','50 − 32','32 − 50','50 ÷ 32'],ans:1,hint:'How much more is 50 than 32?',rule:'"Excess of A over B" means A − B.',bullets:['50 − 32 = 18'],takeaway:'Excess of 50 over 32 → 50 − 32 = 18'},
+
+  // ================= ADVANCED (30) =================
+  {level:'advanced',topic:'Division & Fractions',q:'Why is division by zero (such as 18 ÷ 0) considered undefined in mathematics?',opts:['Because 0 is too small','Because no number multiplied by 0 equals 18','Because 18 is an even number','Because 0 has no factors'],ans:1,hint:'Check the inverse relationship: Dividend = Divisor × Quotient.',rule:'If 18 ÷ 0 = q, then 0 × q must equal 18 — which is impossible since 0 × q = 0.',bullets:['Suppose 18 ÷ 0 = q','Then 0 × q = 18 (False for every number q)','Therefore, division by zero is undefined'],takeaway:'18 ÷ 0 → Undefined (no q satisfies 0 × q = 18)'},
+  {level:'advanced',topic:'Operations & Terms',q:'Which real number has NO multiplicative inverse (reciprocal)?',opts:['1','−1','0','0.5'],ans:2,hint:'Try flipping 0/1 to 1/0.',rule:'Zero has no reciprocal because 1/0 is undefined and 0 × x can never equal 1.',bullets:['For 1: reciprocal is 1 (1×1=1)','For −1: reciprocal is −1 (−1×−1=1)','For 0: 1/0 is undefined'],takeaway:'0 has NO Multiplicative Inverse'},
+  {level:'advanced',topic:'Operations & Terms',q:'If both the Minuend and the Subtrahend are increased by 12, what happens to the Difference?',opts:['Increases by 12','Decreases by 12','Increases by 24','Remains unchanged'],ans:3,hint:'Test with 20 − 8 = 12 → add 12 to both: 32 − 20.',rule:'Adding the same constant k to both minuend and subtrahend cancels out: (M + k) − (S + k) = M − S.',bullets:['Original: 20 − 8 = 12','Add 12 to both: (20 + 12) − (8 + 12) = 32 − 20 = 12'],takeaway:'(M + 12) − (S + 12) = M − S → Unchanged'},
+  {level:'advanced',topic:'Operations & Terms',q:'If the Minuend increases by 14 and the Subtrahend decreases by 9, how does the Difference change?',opts:['Increases by 5','Decreases by 5','Increases by 23','Decreases by 23'],ans:2,hint:'Test with 30 − 10 = 20 → new: 44 − 1 = 43.',rule:'(M + 14) − (S − 9) = M − S + 14 + 9 = (M − S) + 23.',bullets:['Original: 30 − 10 = 20','New: (30 + 14) − (10 − 9) = 44 − 1 = 43','Change: 43 − 20 = +23'],takeaway:'Difference increases by 14 + 9 = 23'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'What is the value when the successor of −25 is subtracted from the predecessor of −19?',opts:['−4','4','−44','44'],ans:1,hint:'Be careful with negative numbers: −25 + 1 = −24; −19 − 1 = −20.',rule:'Predecessor of −19 is −20; Successor of −25 is −24. Compute (−20) − (−24).',bullets:['Successor of −25 = −25 + 1 = −24','Predecessor of −19 = −19 − 1 = −20','(−20) − (−24) = −20 + 24 = 4'],takeaway:'(−20) − (−24) = +4'},
+  {level:'advanced',topic:'Operations & Terms',q:'In a subtraction problem, the sum of the Minuend, Subtrahend, and Difference is 196. What is the Minuend?',opts:['49','98','147','65'],ans:1,hint:'Remember: Subtrahend + Difference = Minuend.',rule:'Since M − S = D, we know S + D = M. Thus M + S + D = 2M.',bullets:['M + (S + D) = 196','M + M = 196 → 2M = 196','M = 196 ÷ 2 = 98'],takeaway:'M + S + D = 2M → Minuend = 98'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'Which equation translates: "Five less than twice x is exceeded by three times x by 7"?',opts:['(2x − 5) − 3x = 7','3x − (2x − 5) = 7','(5 − 2x) − 3x = 7','3x − (5 − 2x) = 7'],ans:1,hint:'"A is exceeded by B by 7" means B is 7 larger than A (B − A = 7).',rule:'"A is exceeded by B by 7" means B − A = 7.',bullets:['A = "Five less than twice x" = 2x − 5','B = "three times x" = 3x','B − A = 7 → 3x − (2x − 5) = 7'],takeaway:'3x − (2x − 5) = 7'},
+  {level:'advanced',topic:'Division & Fractions',q:'When a positive integer N is divided by 24, the remainder is 19. What is the remainder when N is divided by 8?',opts:['3','5','7','1'],ans:0,hint:'Write N = 24q + 19 and note that 24 is divisible by 8.',rule:'Since 8 is a factor of 24, divide the remainder 19 by 8.',bullets:['N = 24q + 19 = 8(3q) + 16 + 3','N = 8(3q + 2) + 3','Remainder when divided by 8 is 3'],takeaway:'19 ÷ 8 = 2 remainder 3 → Remainder is 3'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'How many times does the digit 7 appear when writing all integers from 1 to 100?',opts:['10','19','20','21'],ans:2,hint:'Remember 77 has TWO sevens!',rule:'7 appears 10 times in the units place and 10 times in the tens place.',bullets:['Units place: 7, 17, 27, 37, 47, 57, 67, 77, 87, 97 (10 times)','Tens place: 70, 71, 72, 73, 74, 75, 76, 77, 78, 79 (10 times)','Total occurrences = 10 + 10 = 20'],takeaway:'Digit 7 appears 20 times (across 19 numbers)'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'How many integers lie strictly "between 15 and 45"?',opts:['30','29','31','28'],ans:1,hint:'"Between" excludes both endpoints 15 and 45.',rule:'Count of integers strictly between a and b is (b − a − 1).',bullets:['From 16 to 44 inclusive:','45 − 15 − 1 = 29 integers'],takeaway:'Strictly between a and b → b − a − 1 = 29'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'How many integers are there "from 15 to 45" inclusive?',opts:['30','29','31','32'],ans:2,hint:'"From ... to ..." includes both endpoints 15 and 45.',rule:'Count of integers from a to b inclusive is (b − a + 1).',bullets:['45 − 15 + 1 = 31 integers'],takeaway:'From a to b inclusive → b − a + 1 = 31'},
+  {level:'advanced',topic:'Operations & Terms',q:'If m is an odd integer, which expression represents the 3rd consecutive even integer after m?',opts:['m + 3','m + 4','m + 5','m + 6'],ans:2,hint:'Test with m = 3: the even integers after 3 are 4, 6, 8.',rule:'The first even integer after odd m is m + 1; add 2 for each next even integer.',bullets:['1st even after m: m + 1 (e.g., 4)','2nd even after m: m + 3 (e.g., 6)','3rd even after m: m + 5 (e.g., 8)'],takeaway:'m + 1, m + 3, m + 5 → 3rd even is m + 5'},
+  {level:'advanced',topic:'Division & Fractions',q:'In a division sum, the Divisor is 5 times the Quotient and twice the Remainder. If Remainder = 15, find the Dividend.',opts:['180','195','165','210'],ans:1,hint:'Find Divisor first (2 × 15), then Quotient (Divisor ÷ 5).',rule:'Step-by-step use Divisor = 2R, Quotient = Divisor ÷ 5, and Dividend = D×Q + R.',bullets:['Divisor = 2 × 15 = 30','Quotient = 30 ÷ 5 = 6','Dividend = (30 × 6) + 15 = 180 + 15 = 195'],takeaway:'(30 × 6) + 15 = 195'},
+  {level:'advanced',topic:'Operations & Terms',q:'If one factor of a product is tripled and the other factor is divided by 6, the new product is:',opts:['Half the original product','Double the original product','One-third of the original product','Unchanged'],ans:0,hint:'Multiply the scaling changes: 3 × (1/6).',rule:'Net scaling factor = 3 × (1/6) = 3/6 = 1/2.',bullets:['Original: 10 × 12 = 120','New: (10 × 3) × (12 ÷ 6) = 30 × 2 = 60 (Half)'],takeaway:'3 × (1/6) = 1/2 → Half the original product'},
+  {level:'advanced',topic:'Operations & Terms',q:'Which set of numbers is NOT closed under subtraction?',opts:['Integers','Rational numbers','Whole numbers','Real numbers'],ans:2,hint:'Can subtracting two whole numbers produce a negative number?',rule:'Whole numbers {0, 1, 2, ...} are not closed under subtraction because 3 − 7 = −4 is not a whole number.',bullets:['3 and 7 are Whole Numbers','3 − 7 = −4 (an Integer, not a Whole Number)'],takeaway:'Whole numbers are NOT closed under subtraction'},
+  {level:'advanced',topic:'Operations & Terms',q:'What is the sum of 5 consecutive integers if the middle (3rd) integer is k?',opts:['3k','5k','5k + 5','5k − 5'],ans:1,hint:'Write the 5 numbers as k−2, k−1, k, k+1, k+2.',rule:'Symmetric offsets around the middle term cancel out: (k−2)+(k−1)+k+(k+1)+(k+2) = 5k.',bullets:['Sum = 5 × (Middle Term) = 5k'],takeaway:'Sum of 5 consecutive integers = 5k'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'Compare "10 increased by 50%" vs "10 increased to 50":',opts:['Both equal 15','Both equal 50','First equals 15; second equals 50','First equals 60; second equals 50'],ans:2,hint:'"Increased by" adds to the original; "increased to" gives the final value.',rule:'"Increased by" denotes change (+5), whereas "increased to" states the new total (50).',bullets:['10 increased by 50% = 10 + 5 = 15','10 increased to 50 = 50 (final value)'],takeaway:'"by" = change (+5) | "to" = final value (50)'},
+  {level:'advanced',topic:'Division & Fractions',q:'How many positive factors (divisors) does 36 have?',opts:['6','8','9','10'],ans:2,hint:'36 is a perfect square (6 × 6), so it has an odd number of factors.',rule:'List factor pairs of 36 or use prime factorization 2² × 3² → (2+1)(2+1) = 9.',bullets:['Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36','Total = 9 factors'],takeaway:'36 = 2² × 3² → (2+1)(2+1) = 9 factors'},
+  {level:'advanced',topic:'Division & Fractions',q:'Which numbers ALWAYS have an odd number of positive factors?',opts:['Prime numbers','Even numbers','Perfect squares','Multiples of 10'],ans:2,hint:'In a perfect square like 16, 4 × 4 counts as only ONE factor.',rule:'Only perfect squares have a repeated square-root factor, yielding an odd total count.',bullets:['16 has factors: 1, 2, 4, 8, 16 → 5 factors (odd)'],takeaway:'Perfect squares → Odd number of factors'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'If x is subtracted from twice its successor, the simplified result is:',opts:['x + 1','x + 2','2x + 1','x − 2'],ans:1,hint:'Successor of x is (x + 1); twice it is 2(x + 1).',rule:'Compute 2(x + 1) − x = 2x + 2 − x = x + 2.',bullets:['Successor = x + 1','Twice successor = 2x + 2','Subtract x: (2x + 2) − x = x + 2'],takeaway:'2(x + 1) − x = x + 2'},
+  {level:'advanced',topic:'Operations & Terms',q:'In 5³ = 125, what are 5 and 3 respectively called?',opts:['Exponent and Base','Base and Exponent','Factor and Multiple','Dividend and Divisor'],ans:1,hint:'The bottom number is the Base; the raised power is the Exponent.',rule:'In aⁿ, a is the Base and n is the Exponent (or Power).',bullets:['5 = Base (the number multiplied)','3 = Exponent (how many times 5 is used as a factor)'],takeaway:'5³ → 5 is Base, 3 is Exponent'},
+  {level:'advanced',topic:'Operations & Terms',q:'In the algebraic term −7x², what is −7 called?',opts:['Variable','Exponent','Numerical Coefficient','Constant term'],ans:2,hint:'The number multiplying a variable is its coefficient.',rule:'A Coefficient is the numerical factor multiplying a variable term.',bullets:['In −7x²:','−7 = Numerical Coefficient','x = Variable','2 = Exponent'],takeaway:'−7x² → −7 is the Coefficient'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'Translate: "The ratio of 5 less than p to 3 more than q".',opts:['(5 − p) / (q + 3)','(p − 5) / (q + 3)','(p − 5) / (3 − q)','(5 − p) / (3 + q)'],ans:1,hint:'"5 less than p" is p − 5; "3 more than q" is q + 3.',rule:'Ratio of A to B means A / B.',bullets:['Numerator: 5 less than p → p − 5','Denominator: 3 more than q → q + 3'],takeaway:'(p − 5) / (q + 3)'},
+  {level:'advanced',topic:'Division & Fractions',q:'For two positive integers a and b, Product of a and b ALWAYS equals:',opts:['HCF(a,b) + LCM(a,b)','HCF(a,b) × LCM(a,b)','LCM(a,b) ÷ HCF(a,b)','LCM(a,b) − HCF(a,b)'],ans:1,hint:'Test with 4 and 6: HCF = 2, LCM = 12.',rule:'For any two positive integers, a × b = HCF(a, b) × LCM(a, b).',bullets:['4 × 6 = 24','HCF(4,6) × LCM(4,6) = 2 × 12 = 24'],takeaway:'a × b = HCF × LCM'},
+  {level:'advanced',topic:'Division & Fractions',q:'What is the reciprocal of the sum of 1/3 and 1/6?',opts:['9','2','1/2','6'],ans:1,hint:'First add 1/3 + 1/6 = 1/2, then take its reciprocal.',rule:'Add the fractions first before inverting.',bullets:['1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2','Reciprocal of 1/2 = 2/1 = 2'],takeaway:'1/3 + 1/6 = 1/2 → Reciprocal is 2'},
+  {level:'advanced',topic:'Operations & Terms',q:'Which statement is true about the number 1?',opts:['1 is the smallest prime number','1 is a composite number','1 is neither prime nor composite','1 has two distinct factors'],ans:2,hint:'Prime numbers require exactly 2 distinct factors.',rule:'1 has only one factor (itself), so it is neither prime nor composite.',bullets:['Prime: exactly 2 factors (2, 3, 5...)','Composite: more than 2 factors (4, 6, 8...)','1: only 1 factor → Unique number'],takeaway:'1 is neither Prime nor Composite'},
+  {level:'advanced',topic:'Word Twists & Traps',q:'"Subtract the product of 4 and 5 from the sum of 12 and 18" equals:',opts:['−10','10','50','−50'],ans:1,hint:'Sum = 30; Product = 20; subtract Product FROM Sum.',rule:'Compute (12 + 18) − (4 × 5).',bullets:['Sum of 12 and 18 = 30','Product of 4 and 5 = 20','30 − 20 = 10'],takeaway:'(12 + 18) − (4 × 5) = 10'},
+  {level:'advanced',topic:'Operations & Terms',q:'How many 3-digit numbers exist in total in the base-10 system?',opts:['899','900','999','1000'],ans:1,hint:'Count from 100 to 999 inclusive.',rule:'Total 3-digit numbers = 999 − 100 + 1 = 900.',bullets:['Smallest 3-digit number = 100','Largest 3-digit number = 999','999 − 100 + 1 = 900'],takeaway:'100 to 999 → 900 three-digit numbers'},
+  {level:'advanced',topic:'Division & Fractions',q:'If a number N is divisible by both 4 and 6, it MUST be divisible by:',opts:['24','12','8','18'],ans:1,hint:'Find the LCM of 4 and 6 (not simply 4 × 6).',rule:'A number divisible by two integers is guaranteed to be divisible by their LCM.',bullets:['LCM(4, 6) = 12','For example, 12 is divisible by 4 and 6, but NOT by 24'],takeaway:'Divisible by 4 and 6 → Divisible by LCM(4,6) = 12'},
+  {level:'advanced',topic:'Operations & Terms',q:'If the Digit 0 is placed at the right end of a positive whole number n, the new number equals:',opts:['n + 10','10n','n / 10','n + 1'],ans:1,hint:'Appending 0 to 45 turns it into 450.',rule:'Appending a zero shifts every digit one place left, multiplying the value by 10.',bullets:['45 → 450 = 10 × 45'],takeaway:'Appending 0 → 10n'}
+];
+
+let selectedLevel = 'basic';
+let quizPool = [];
+let currentIdx = 0;
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+let answeredCount = 0;
+let timerInterval = null;
+let secondsLeft = 600;
+let startTime = 0;
+let userHistory = [];
+let currentAnswered = false;
+
+// Level pill selection
+document.querySelectorAll('#levelPills .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#levelPills .pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedLevel = btn.dataset.level;
+  });
+});
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  const count = parseInt(document.getElementById('countSelect').value, 10);
+  const mins = parseInt(document.getElementById('timeSelect').value, 10);
+
+  let filtered;
+  if (selectedLevel === 'adaptive') {
+    const b = shuffle(QUESTION_BANK.filter(q => q.level === 'basic'));
+    const m = shuffle(QUESTION_BANK.filter(q => q.level === 'intermediate'));
+    const h = shuffle(QUESTION_BANK.filter(q => q.level === 'advanced'));
+    filtered = [...b, ...m, ...h];
+  } else {
+    filtered = shuffle(QUESTION_BANK.filter(q => q.level === selectedLevel));
+  }
+
+  quizPool = filtered.slice(0, Math.min(count, filtered.length));
+  currentIdx = 0;
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  answeredCount = 0;
+  userHistory = [];
+  startTime = Date.now();
+
+  document.body.classList.add('light-mode');
+  document.getElementById('lobbyScreen').classList.add('hide');
+  document.getElementById('quizScreen').classList.remove('hide');
+
+  if (mins > 0) {
+    secondsLeft = mins * 60;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay();
+      if (secondsLeft <= 0) finishQuiz();
+    }, 1000);
+  } else {
+    document.getElementById('timerBadge').textContent = '⏱ Unlimited';
+  }
+
+  renderQuestion();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  document.getElementById('timerBadge').textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function renderQuestion() {
+  currentAnswered = false;
+  const item = quizPool[currentIdx];
+  const total = quizPool.length;
+  const pct = Math.round((currentIdx / total) * 100);
+
+  const lvlMap = { basic: 'Level 1: Basic', intermediate: 'Level 2: Intermediate', advanced: 'Level 3: Advanced' };
+  document.getElementById('progLabel').textContent = `${lvlMap[item.level]} • Question ${currentIdx + 1} of ${total}`;
+  document.getElementById('progPct').textContent = `${pct}%`;
+  document.getElementById('progFill').style.width = `${pct}%`;
+  document.getElementById('topicLabel').textContent = `🎓 ${item.topic}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('hintBox').classList.add('hide');
+  document.getElementById('expBox').classList.add('hide');
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = currentIdx === total - 1 ? 'Finish & View Score Card →' : 'Next Question →';
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-circle">${letters[idx]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectOption(idx, btn);
+    container.appendChild(btn);
+  });
+}
+
+function selectOption(chosenIdx, btnEl) {
+  if (currentAnswered) return;
+  currentAnswered = true;
+  answeredCount++;
+
+  const item = quizPool[currentIdx];
+  const buttons = document.querySelectorAll('.opt-btn');
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === item.ans) b.classList.add('correct');
+  });
+
+  const isCorrect = chosenIdx === item.ans;
+  if (isCorrect) {
+    score++;
+    streak++;
+    if (streak > bestStreak) bestStreak = streak;
+  } else {
+    btnEl.classList.add('wrong');
+    streak = 0;
+  }
+
+  document.getElementById('streakBadge').textContent = `🔥 ${streak} Streak`;
+  userHistory.push({
+    q: item.q,
+    topic: item.topic,
+    your: item.opts[chosenIdx],
+    correct: item.opts[item.ans],
+    isCorrect,
+    rule: item.rule,
+    takeaway: item.takeaway
+  });
+
+  // Populate Quick Explanation & Example box
+  document.getElementById('expRule').innerHTML = `<strong>${isCorrect ? '✅ Correct!' : '❌ Answer: ' + item.opts[item.ans]}</strong> — ${item.rule}`;
+  const ul = document.getElementById('expBullets');
+  ul.innerHTML = item.bullets.map(b => `<li>${b}</li>`).join('');
+  document.getElementById('expTakeaway').textContent = item.takeaway;
+  document.getElementById('expBox').classList.remove('hide');
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function toggleHint() {
+  const hb = document.getElementById('hintBox');
+  hb.textContent = '💡 Hint: ' + quizPool[currentIdx].hint;
+  hb.classList.toggle('hide');
+}
+
+function skipQuestion() {
+  if (!currentAnswered) {
+    const item = quizPool[currentIdx];
+    userHistory.push({
+      q: item.q,
+      topic: item.topic,
+      your: 'Skipped',
+      correct: item.opts[item.ans],
+      isCorrect: false,
+      rule: item.rule,
+      takeaway: item.takeaway
+    });
+  }
+  nextQuestion();
+}
+
+function nextQuestion() {
+  if (currentIdx + 1 < quizPool.length) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  if (timerInterval) clearInterval(timerInterval);
+  document.body.classList.remove('light-mode');
+  document.getElementById('quizScreen').classList.add('hide');
+  document.getElementById('resultScreen').classList.remove('hide');
+
+  const total = quizPool.length;
+  const pct = total ? Math.round((score / total) * 100) : 0;
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  const student = document.getElementById('studentName').value.trim() || 'Student';
+
+  document.getElementById('studentBadge').textContent = `👤 ${student} • Quiz Completed!`;
+  document.getElementById('finalPct').textContent = `${pct}%`;
+  document.getElementById('finalRaw').textContent = `SCORE: ${score}/${total}`;
+  document.getElementById('rankTitle').textContent = pct >= 80 ? '⭐ Math Vocabulary Pro' : pct >= 50 ? '🚀 Math Concept Builder' : '📘 Math Foundation Explorer';
+  document.getElementById('timeSummary').textContent = `Accuracy: ${pct}% • Time Taken: ${mins}m ${secs}s`;
+
+  document.getElementById('statCorrect').textContent = score;
+  document.getElementById('statWrong').textContent = total - score;
+  document.getElementById('statPoints').textContent = score * 10;
+  document.getElementById('statStreak').textContent = bestStreak;
+
+  // Topic-wise breakdown
+  const topics = ['Operations & Terms', 'Division & Fractions', 'Word Twists & Traps'];
+  const topicBars = document.getElementById('topicBars');
+  topicBars.innerHTML = '';
+  topics.forEach(t => {
+    const items = userHistory.filter(h => h.topic === t);
+    const tTotal = items.length;
+    const tCorrect = items.filter(h => h.isCorrect).length;
+    const tPct = tTotal ? Math.round((tCorrect / tTotal) * 100) : 0;
+    const tag = tPct >= 80 ? 'Mastered' : tPct >= 50 ? 'Proficient' : 'Needs Practice';
+    topicBars.innerHTML += `
+      <div class="mastery-row">
+        <div class="mastery-head"><span>${t} (${tCorrect}/${tTotal})</span><span style="color:#00D2FF;">${tPct}% ${tag}</span></div>
+        <div class="mastery-bar"><div class="mastery-fill" style="width:${tPct}%"></div></div>
+      </div>`;
+  });
+
+  // Review list
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = userHistory.map((h, i) => `
+    <div class="review-item">
+      <div style="font-weight:700;color:#FFD600;margin-bottom:4px;">Q${i+1}. ${h.q}</div>
+      <div>Your Answer: <strong style="color:${h.isCorrect ? '#4ADE80' : '#F87171'};">${h.your}</strong> | Correct: <strong style="color:#4ADE80;">${h.correct}</strong></div>
+      <div style="color:#CBD5E1;margin-top:4px;">💡 ${h.rule} (<em>${h.takeaway}</em>)</div>
+    </div>`).join('');
+
+  window.quizSummaryText = `BrainGrid Maths Terminology Quiz Report\nStudent: ${student}\nScore: ${score}/${total} (${pct}%)\nPoints: ${score * 10}\nTime Taken: ${mins}m ${secs}s`;
+}
+
+function downloadReport() {
+  const lines = [
+    window.quizSummaryText,
+    '\n================ QUESTION REVIEW ================\n',
+    ...userHistory.map((h, i) => `Q${i+1}: ${h.q}\nYour Answer: ${h.your} | Correct: ${h.correct}\nExplanation: ${h.rule} [${h.takeaway}]\n`)
+  ].join('\n');
+  const blob = new Blob([lines], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'BrainGrid_Maths_Terminology_Certificate_Notes.txt';
+  a.click();
+}
+
+function shareWhatsApp() {
+  const msg = encodeURIComponent(`🏆 I scored ${document.getElementById('finalPct').textContent} (${document.getElementById('finalRaw').textContent}) on the BrainGrid Maths Basics Terminology Quiz! 🧠✨ Can you beat my score?`);
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
