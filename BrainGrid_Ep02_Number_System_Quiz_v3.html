@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrainGrid | Episode 02: Number System Vocabulary Quiz</title>
+<style>
+  :root {
+    --navy-dark: #0B1633;
+    --navy-card: #122147;
+    --navy-border: #1E356B;
+    --yellow: #FFD600;
+    --yellow-hover: #FFE033;
+    --cyan: #00D2FF;
+    --royal: #243E8B;
+    --light-bg: #F3F6FB;
+    --text-dark: #172033;
+    --muted-light: #94A3B8;
+    --muted-dark: #596579;
+    --green: #16A34A;
+    --green-bg: #DCFCE7;
+    --red: #DC2626;
+    --red-bg: #FEE2E2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  body.light-mode {
+    background: var(--light-bg);
+    color: var(--text-dark);
+    background-image: none;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .hide { display: none !important; }
+
+  /* Brand Header */
+  .brand-center {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .logo-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .logo-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #172B5E, #081026);
+    border: 2px solid var(--cyan);
+    box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--yellow);
+  }
+  .brand-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-align: left;
+    line-height: 1.05;
+  }
+  .brand-title span { color: var(--cyan); }
+  .brand-tag {
+    font-size: 12px;
+    color: #CBD5E1;
+    text-align: left;
+  }
+  .ep-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(18, 33, 71, 0.9);
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #E2E8F0;
+    margin-bottom: 10px;
+  }
+  .hero-h1 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .hero-h1 .hl { color: var(--yellow); }
+  .hero-sub {
+    font-size: 14px;
+    color: #93C5FD;
+  }
+
+  /* Lobby Setup Card */
+  .glass-card {
+    background: rgba(18, 33, 71, 0.88);
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(0, 210, 255, 0.08);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+  }
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #F8FAFC;
+  }
+  .name-input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 210, 255, 0.45);
+    background: rgba(11, 22, 51, 0.85);
+    color: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 18px;
+    transition: 0.2s;
+  }
+  .name-input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.35);
+  }
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 600px) {
+    .level-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-h1 { font-size: 27px; }
+  }
+  .pill-btn {
+    background: rgba(11, 22, 51, 0.75);
+    border: 1.5px solid #28427B;
+    color: #E2E8F0;
+    border-radius: 12px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s;
+    position: relative;
+  }
+  .pill-btn small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted-light);
+    margin-top: 2px;
+  }
+  .pill-btn.active {
+    border-color: var(--cyan);
+    background: rgba(0, 210, 255, 0.14);
+    color: #FFFFFF;
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.3);
+  }
+  .settings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .select-box {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #28427B;
+    background: rgba(11, 22, 51, 0.85);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sync-note {
+    font-size: 12px;
+    color: #38BDF8;
+    margin-bottom: 14px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .rules-strip {
+    background: rgba(11, 22, 51, 0.85);
+    border: 1px solid #233B70;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 12px;
+    color: #CBD5E1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .cta-start {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #FFE033 0%, #FFB800 100%);
+    color: #0B1633;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255, 214, 0, 0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta-start:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(255, 214, 0, 0.55);
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted-light);
+    margin-top: 14px;
+  }
+
+  /* Active Quiz Light Mode */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    padding: 12px 16px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.06);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .top-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .top-brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--royal);
+  }
+  .top-brand-name span { color: #0284C7; }
+  .badges-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .status-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    color: var(--text-dark);
+  }
+  .timer-pill {
+    border-color: var(--yellow);
+    background: #FEFCE8;
+  }
+  .progress-card {
+    background: #FFFFFF;
+    padding: 14px 16px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(23, 32, 51, 0.05);
+    margin-bottom: 14px;
+  }
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .prog-track {
+    width: 100%;
+    height: 9px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00D2FF, #FFD600);
+    transition: width 0.3s ease;
+  }
+  .q-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 6px 24px rgba(23, 32, 51, 0.07);
+    margin-bottom: 16px;
+  }
+  .topic-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0284C7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.45;
+    margin-bottom: 18px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1.5px solid #DCE2ED;
+    background: #F8FAFC;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #EEF2FF;
+    border-color: var(--royal);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #94A3B8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: #14532D;
+  }
+  .opt-btn.correct .opt-circle {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .opt-btn.wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: #7F1D1D;
+  }
+  .opt-btn.wrong .opt-circle {
+    background: var(--red);
+    border-color: var(--red);
+    color: #FFFFFF;
+  }
+
+  /* Quick Explanation & Real-Life Example Box */
+  .exp-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1.5px solid #BAE6FD;
+    background: linear-gradient(135deg, #FEFCE8 0%, #E0F2FE 100%);
+    color: #0F172A;
+  }
+  .exp-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #0369A1;
+  }
+  .exp-rule {
+    font-size: 14.5px;
+    margin-bottom: 8px;
+    line-height: 1.45;
+  }
+  .exp-bullets {
+    margin-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .exp-takeaway {
+    text-align: center;
+    font-weight: 800;
+    font-size: 14.5px;
+    color: #1E3A8A;
+    padding-top: 8px;
+    border-top: 1px dashed #7DD3FC;
+  }
+  .hint-banner {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #FEF9C3;
+    border: 1px solid #FDE047;
+    font-size: 13.5px;
+    color: #713F12;
+  }
+  .next-cta {
+    width: 100%;
+    padding: 15px;
+    border-radius: 13px;
+    border: none;
+    background: var(--royal);
+    color: var(--yellow);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 16px rgba(36, 62, 139, 0.28);
+  }
+  .next-cta:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .helper-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .helper-links span { cursor: pointer; }
+  .helper-links span:hover { color: var(--royal); text-decoration: underline; }
+
+  /* Score Card & Skill Report (Dark Navy) */
+  .result-top-grid {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 680px) {
+    .result-top-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+  .score-ring {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    border: 6px solid var(--cyan);
+    box-shadow: 0 0 26px rgba(0, 210, 255, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 22, 51, 0.9);
+  }
+  .score-pct { font-size: 38px; font-weight: 800; color: #FFFFFF; line-height: 1; }
+  .score-sub { font-size: 12px; color: #CBD5E1; margin-top: 4px; }
+  .ribbon-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #F59E0B, #FFD600, #F59E0B);
+    color: #0B1633;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .mastery-row { margin-bottom: 14px; }
+  .mastery-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .mastery-bar {
+    height: 9px;
+    border-radius: 999px;
+    background: #1E356B;
+    overflow: hidden;
+  }
+  .mastery-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--yellow));
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+  @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-mini {
+    background: rgba(11, 22, 51, 0.85);
+    border: 1px solid #233B70;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-mini small { display: block; font-size: 11px; color: var(--muted-light); }
+  .stat-mini strong { font-size: 16px; color: #FFFFFF; }
+  .download-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 600px) { .download-grid { grid-template-columns: 1fr; } }
+  .pdf-btn {
+    padding: 15px;
+    border-radius: 13px;
+    border: none;
+    background: linear-gradient(180deg, #FFE033 0%, #FFB800 100%);
+    color: #0B1633;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(255, 214, 0, 0.35);
+  }
+  .txt-btn {
+    padding: 15px;
+    border-radius: 13px;
+    border: 1.5px solid var(--cyan);
+    background: rgba(0, 210, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .wa-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    border: none;
+    background: linear-gradient(90deg, #16A34A, #22C55E);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 650px) { .review-grid { grid-template-columns: 1fr; } }
+  .review-item {
+    background: rgba(11, 22, 51, 0.92);
+    border: 1px solid #233B70;
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.38;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .review-exp-box {
+    background: rgba(15, 29, 66, 0.9);
+    border-left: 2.5px solid #FFD600;
+    border-radius: 6px;
+    padding: 6px 8px;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: #E2E8F0;
+  }
+  .review-bullets {
+    margin: 3px 0 3px 14px;
+    color: #CBD5E1;
+    font-size: 11px;
+    line-height: 1.32;
+  }
+  .review-takeaway {
+    color: #38BDF8;
+    font-weight: 700;
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  .quote-card {
+    background: linear-gradient(135deg, rgba(18, 33, 71, 0.95) 0%, rgba(11, 22, 51, 0.95) 100%);
+    border: 1px solid rgba(255, 214, 0, 0.4);
+    border-left: 4px solid var(--yellow);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .quote-text {
+    font-size: 14.5px;
+    font-style: italic;
+    font-weight: 600;
+    color: #F8FAFC;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .quote-author {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SCREEN 1: EXAM STARTING LOBBY -->
+  <div id="lobbyScreen">
+    <div class="brand-center">
+      <div class="logo-row">
+        <div class="logo-badge">π√x²</div>
+        <div>
+          <div class="brand-title">Brain<span>Grid</span></div>
+          <div class="brand-tag">Build Strong Mathematical Thinking</div>
+        </div>
+      </div><br>
+      <div class="ep-pill">POST 02 | EPISODE 02 • REAL-LIFE NUMBER SYSTEM SPECIAL</div>
+      <h1 class="hero-h1">Number System<br><span class="hl">Vocabulary Quiz</span></h1>
+      <p class="hero-sub">Connect real-life mysteries with mathematical number families!</p>
+    </div>
+
+    <div class="glass-card">
+      <label class="field-label" for="studentName">Student Name</label>
+      <input id="studentName" class="name-input" type="text" placeholder="Enter Student Name">
+
+      <label class="field-label">Select Difficulty Level</label>
+      <div class="level-grid" id="levelPills">
+        <button type="button" class="pill-btn active" data-level="basic">Basic<small>30 Questions</small></button>
+        <button type="button" class="pill-btn" data-level="intermediate">Intermediate<small>30 Questions</small></button>
+        <button type="button" class="pill-btn" data-level="advanced">Advanced<small>30 Questions</small></button>
+        <button type="button" class="pill-btn" data-level="adaptive">Adaptive (All 90)<small>Basic → Advanced</small></button>
+      </div>
+
+      <label class="field-label">Quiz Settings</label>
+      <div class="settings-row">
+        <select id="timeSelect" class="select-box">
+          <option value="10">⏱ 10 Minutes</option>
+          <option value="15">⏱ 15 Minutes</option>
+          <option value="20">⏱ 20 Minutes</option>
+          <option value="30">⏱ 30 Minutes</option>
+          <option value="0" selected>⏱ Unlimited Time</option>
+        </select>
+        <select id="countSelect" class="select-box">
+          <option value="10">❓ 10 Questions</option>
+          <option value="20">❓ 20 Questions</option>
+          <option value="30" selected>❓ 30 Questions (1 Section)</option>
+          <option value="90">❓ All 90 Questions (Full Marathon)</option>
+        </select>
+      </div>
+      <div class="sync-note" id="syncNote">ℹ️ Tip: Selecting 90 Questions automatically runs all 3 levels (Basic → Intermediate → Advanced).</div>
+
+      <label class="field-label">Quick Exam Rules</label>
+      <div class="rules-strip">
+        <span>🎯 +10 Points per Correct Answer</span>
+        <span>🌍 Real-Life Examples &amp; Detailed Explanations</span>
+        <span>📄 Download Result as PDF or TXT</span>
+      </div>
+    </div>
+
+    <button type="button" class="cta-start" onclick="startQuiz()">Start Quiz Now 🚀</button>
+    <div class="footer-note">✏️ Practice Regularly • Build Strong Mathematical Thinking • BrainGrid Academy</div>
+  </div>
+
+  <!-- SCREEN 2: ACTIVE QUIZ SCREEN -->
+  <div id="quizScreen" class="hide">
+    <div class="top-bar">
+      <div class="top-brand">
+        <div class="logo-badge" style="width:38px;height:38px;font-size:14px;">π√x²</div>
+        <div>
+          <div class="top-brand-name">Brain<span>Grid</span></div>
+          <div style="font-size:11px;color:#64748B;">Build Strong Mathematical Thinking</div>
+        </div>
+      </div>
+      <div class="badges-row">
+        <span class="status-pill" id="streakBadge">🔥 0 Streak</span>
+        <span class="status-pill timer-pill" id="timerBadge">⏱ Unlimited</span>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="prog-meta">
+        <span id="progLabel">Level 1: Basic • Question 1 of 30</span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <div class="q-card">
+      <div class="topic-tag" id="topicLabel">🎓 NUMBER SYSTEM VOCABULARY</div>
+      <div class="q-text" id="qText"></div>
+      <div id="optionsContainer"></div>
+      <div id="hintBox" class="hint-banner hide"></div>
+
+      <div id="expBox" class="exp-box hide">
+        <div class="exp-title">💡 Quick Explanation &amp; Real-Life Example</div>
+        <div class="exp-rule" id="expRule"></div>
+        <ul class="exp-bullets" id="expBullets"></ul>
+        <div class="exp-takeaway" id="expTakeaway"></div>
+      </div>
+    </div>
+
+    <button type="button" class="next-cta" id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+    <div class="helper-links">
+      <span onclick="skipQuestion()">Skip Question</span> •
+      <span onclick="toggleHint()">Need Hint?</span> •
+      <span onclick="finishQuiz()">Finish &amp; View Report</span>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: SCORE CARD & SKILL REPORT -->
+  <div id="resultScreen" class="hide">
+    <div class="brand-center">
+      <div class="ep-pill" id="studentBadge">Student • Quiz Completed!</div>
+      <h1 class="hero-h1"><span class="hl">NUMBER SYSTEM</span> QUIZ</h1>
+      <p class="hero-sub">✨ Episode 02 Score Card &amp; Full Solutions Report ✨</p>
+    </div>
+
+    <div class="glass-card">
+      <div class="result-top-grid">
+        <div style="text-align:center;">
+          <div class="score-ring" style="width:136px;height:136px;">
+            <div class="score-pct" id="finalPct">0%</div>
+            <div class="score-sub" id="finalRaw">SCORE: 0/30</div>
+          </div>
+          <div class="ribbon-badge" id="rankTitle">⭐ Number System Pro</div>
+          <div style="font-size:12.5px;color:#CBD5E1;" id="timeSummary">Accuracy: 0% • Time Taken: 0m 0s</div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px;font-size:15.5px;color:#FFD600;letter-spacing:0.3px;">🎯 TOPIC-WISE MASTERY REPORT</h3>
+          <div id="topicBars"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-mini"><small>✅ Correct</small><strong id="statCorrect" style="color:#4ADE80;">0</strong></div>
+        <div class="stat-mini"><small>❌ Incorrect</small><strong id="statWrong" style="color:#F87171;">0</strong></div>
+        <div class="stat-mini"><small>🌟 Points</small><strong id="statPoints" style="color:#FFD600;">0</strong></div>
+        <div class="stat-mini"><small>🔥 Best Streak</small><strong id="statStreak" style="color:#38BDF8;">0</strong></div>
+      </div>
+
+      <label class="field-label" style="margin-top:10px;">Choose Your Report Download Format:</label>
+      <div class="download-grid">
+        <button type="button" class="pdf-btn" onclick="downloadPDFReport()">📄 Download Report as PDF</button>
+        <button type="button" class="txt-btn" onclick="downloadTXTReport()">📝 Download Report as TXT</button>
+      </div>
+      <button type="button" class="wa-btn" onclick="shareWhatsApp()">💬 Share Score on WhatsApp</button>
+    </div>
+
+    <div class="glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="font-size:16px;">📋 Complete Question-by-Question Explanations</h3>
+        <button type="button" class="pill-btn" style="padding:7px 14px;" onclick="location.reload()">🔄 Retry Quiz</button>
+      </div>
+      <div id="reviewList" class="review-grid"></div>
+    </div>
+
+    <div class="quote-card">
+      <div class="quote-text" id="quoteText">“Pure mathematics is, in its way, the poetry of logical ideas — master the language of numbers, and every problem becomes clear.”</div>
+      <div class="quote-author" id="quoteAuthor">— BrainGrid Academy • Build Strong Mathematical Thinking</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 90 Curiosity-Driven, Real-Life Connected Questions (30 Basic, 30 Intermediate, 30 Advanced)
+const QUESTION_BANK = [
+  // ================= BASIC (30) =================
+  {level:'basic',topic:'Natural, Whole & Integers',q:'When you count the steps you climb up a staircase (1st step, 2nd step, 3rd step...), which number family are you using?',opts:['Whole Numbers','Natural Numbers','Negative Integers','Irrational Numbers'],ans:1,hint:'Counting real objects always begins with 1, never 0.',rule:'Natural Numbers (ℕ) are the everyday counting numbers starting from 1.',bullets:['Real-Life Example: Counting apples in a basket (1, 2, 3, 4...) uses Natural Numbers.','0 is not used when counting physical objects present.'],takeaway:'Counting objects {1, 2, 3, ...} → Natural Numbers (ℕ)'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'Imagine a cricket scoreboard BEFORE the first ball is bowled — the score reads 0. Adding this "0" to Natural Numbers creates which set?',opts:['Prime Numbers','Whole Numbers','Negative Numbers','Proper Fractions'],ans:1,hint:'Natural numbers + 0 = the complete "whole" set.',rule:'Whole Numbers (𝕎) consist of 0 together with all Natural Numbers.',bullets:['Real-Life Example: A fuel gauge at 0 liters or a cricket score at 0 runs starts at 0.','𝕎 = {0, 1, 2, 3, ...}'],takeaway:'0 + Natural Numbers → Whole Numbers (𝕎)'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'In a shopping mall elevator, Ground Floor is 0, upper floors are +1, +2, +3, and basement parking levels are −1, −2. Together, these floor numbers represent:',opts:['Natural Numbers','Whole Numbers','Integers','Prime Numbers'],ans:2,hint:'Positive floors, ground zero, and negative basement levels form this set.',rule:'Integers (ℤ) combine positive whole numbers, zero, and negative whole numbers.',bullets:['Real-Life Example: Basement B2 = −2, Ground = 0, 3rd Floor = +3.','ℤ = {..., −2, −1, 0, +1, +2, ...}'],takeaway:'Above Ground (+) + Ground (0) + Basement (−) → Integers (ℤ)'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'A thermometer in Leh-Ladakh shows 0°C at noon — freezing point! Is 0°C classified as a positive or negative integer?',opts:['Positive integer','Negative integer','Neither positive nor negative','A prime number'],ans:2,hint:'0 is the neutral boundary separating warm (+) from sub-zero (−).',rule:'Zero (0) is neither positive nor negative; it is the neutral center of the number line.',bullets:['Real-Life Example: Sea level is 0 m; above sea level is +, below sea level is −.'],takeaway:'0 is Neutral (Neither Positive nor Negative)'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'You are counting chocolates in a gift box. What is the smallest Natural Number of chocolates you could count?',opts:['0','1','−1','2'],ans:1,hint:'If there are 0 chocolates, you have nothing to count!',rule:'1 is the smallest Natural Number.',bullets:['Smallest Natural Number = 1','Smallest Whole Number = 0'],takeaway:'Smallest Natural Number = 1'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'A digital step-counter resets to its lowest possible reading at midnight. What is this smallest Whole Number?',opts:['1','−1','0','10'],ans:2,hint:'Before your first step, your watch shows zero.',rule:'0 is the smallest Whole Number.',bullets:['Real-Life Example: A brand-new odometer starts at 0 km.'],takeaway:'Smallest Whole Number = 0'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'Suppose you have 7 marbles and try to arrange them into equal rectangular rows (more than 1 row). You find you can ONLY make 1 row of 7! Numbers like 7 are called:',opts:['Composite Numbers','Prime Numbers','Even Numbers','Square Numbers'],ans:1,hint:'They cannot be split into smaller equal groups.',rule:'A Prime Number (> 1) has only two factors: 1 and itself.',bullets:['Real-Life Example: 7 or 11 players cannot be split into equal teams of 2, 3, or 4.','Factors of 7 = {1, 7} → Prime!'],takeaway:'Cannot form equal smaller groups → Prime Number'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'You have 12 chairs and can arrange them as 2×6, 3×4, or 1×12 in a classroom. Because 12 has MORE than two factors, it is called a:',opts:['Prime Number','Composite Number','Irrational Number','Unit Number'],ans:1,hint:'12 is "composed" of smaller factors multiplied together.',rule:'A Composite Number (> 1) has more than two factors.',bullets:['Real-Life Example: 12 eggs in a carton can be arranged in 2×6 or 3×4 grids.','Factors of 12 = {1, 2, 3, 4, 6, 12} (6 factors)'],takeaway:'Multiple grid arrangements (> 2 factors) → Composite Number'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'In a math talent hunt, students argue whether the number 1 is Prime or Composite. What is the mathematical truth?',opts:['1 is the smallest Prime','1 is Composite','1 is Neither Prime nor Composite','1 is an Even Prime'],ans:2,hint:'Count how many distinct factors 1 actually has.',rule:'1 has only ONE factor (itself), whereas primes require TWO distinct factors.',bullets:['Real-Life Example: 1 is like a solo captain — not in the Prime team and not in the Composite team.'],takeaway:'1 is Neither Prime nor Composite'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'Every prime number except ONE sits on the "odd" side of the street. Which number is the ONLY Even Prime Number?',opts:['0','2','4','6'],ans:1,hint:'Its factors are just 1 and itself.',rule:'2 is the smallest prime number and the ONLY even prime number.',bullets:['2 = 1 × 2 (only 2 factors)','Every larger even number (4, 6, 8...) is divisible by 2, so it has at least 3 factors.'],takeaway:'2 is the ONLY Even Prime Number'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'What is the smallest Composite Number — the first number of tiles that can form a square larger than 1×1?',opts:['1','2','3','4'],ans:3,hint:'2×2 = 4 tiles!',rule:'4 is the smallest composite number with factors 1, 2, and 4.',bullets:['Real-Life Example: 4 wheels on a car can be grouped as 2 pairs (2 × 2 = 4).'],takeaway:'Smallest Composite Number = 4'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'Shoes are always sold in pairs (2, 4, 6, 8...). Numbers that form exact pairs with nothing left over are called:',opts:['Odd Numbers','Even Numbers','Prime Numbers','Irrational Numbers'],ans:1,hint:'Divisible by 2 with remainder 0.',rule:'Even Numbers are integers divisible by 2.',bullets:['Real-Life Example: 10 socks make 5 exact pairs → 10 is Even.'],takeaway:'Exact pairs (2k) → Even Numbers'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'If you have 9 socks and pair them up, 1 sock is always left lonely! Numbers that leave a remainder of 1 when paired are called:',opts:['Even Numbers','Odd Numbers','Composite Numbers','Whole Numbers'],ans:1,hint:'They cannot be divided evenly by 2.',rule:'Odd Numbers are integers of the form 2k + 1.',bullets:['Real-Life Example: 9 = (4 pairs × 2) + 1 left over → 9 is Odd.'],takeaway:'1 left over when paired (2k + 1) → Odd Numbers'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'You cut a pizza into 8 equal slices and eat 3 slices (3/8 of the pizza). Any number written as a ratio p/q of two integers (q ≠ 0) is a:',opts:['Rational Number','Irrational Number','Prime Number','Natural Number'],ans:0,hint:'The word "ratio" is hidden right inside its name!',rule:'Rational Numbers (ℚ) are numbers expressible as p/q where p, q are integers and q ≠ 0.',bullets:['Real-Life Example: 3/8 of a pizza, ₹0.50 (1/2 rupee), or 5 full pizzas (5/1) are all Rational.'],takeaway:'Ratio p/q (q ≠ 0) → Rational Number (ℚ)'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'When measuring the circumference of a bicycle wheel divided by its diameter, you get π (3.14159265...), whose decimals NEVER end and NEVER repeat. What type of number is π?',opts:['Rational Number','Irrational Number','Whole Number','Integer'],ans:1,hint:'It cannot be written as an exact fraction p/q.',rule:'Irrational Numbers have non-terminating, non-repeating decimal expansions.',bullets:['Real-Life Example: π and √2 (diagonal of a 1×1 square) are Irrational.'],takeaway:'Never ends & never repeats → Irrational Number'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'Two divers are underwater: Diver A is at −15 meters and Diver B is at −4 meters. Which diver is higher (closer to the surface)?',opts:['Diver A (−15 m)','Diver B (−4 m)','Both are at the same depth','Neither is below 0'],ans:1,hint:'On a vertical number line, −4 is higher up than −15.',rule:'Moving right or upward increases value: −4 > −15.',bullets:['Real-Life Example: −4 m is only 4 m below sea level, while −15 m is much deeper.'],takeaway:'−4 > −15 (closer to 0 is greater)'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'A recipe calls for 3/4 cup of milk. Since the numerator (3) is smaller than the denominator (4), 3/4 is called a:',opts:['Improper Fraction','Proper Fraction','Mixed Fraction','Whole Number'],ans:1,hint:'It represents less than 1 full cup.',rule:'A Proper Fraction has Numerator < Denominator (value < 1).',bullets:['Real-Life Example: 3/4 of a tank is less than 1 full tank → Proper Fraction.'],takeaway:'Numerator < Denominator → Proper Fraction'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'You order 7 halves of a sandwich (7/2). Because the numerator (7) is greater than the denominator (2), 7/2 is called an:',opts:['Proper Fraction','Improper Fraction','Unit Fraction','Irrational Number'],ans:1,hint:'It equals 3½ sandwiches (more than 1 whole).',rule:'An Improper Fraction has Numerator ≥ Denominator.',bullets:['Real-Life Example: 7/2 = 3.5 sandwiches (more than 1 whole).'],takeaway:'Numerator ≥ Denominator → Improper Fraction'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'Which number is the smallest ODD Prime Number?',opts:['1','2','3','5'],ans:2,hint:'1 is not prime, and 2 is even.',rule:'3 is the smallest odd prime number.',bullets:['Prime list: 2 (even), 3 (odd), 5 (odd), 7 (odd)...'],takeaway:'Smallest Odd Prime = 3'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'A baker arranges 9 cupcakes in a 3×3 square box. Since 9 is odd and has factors {1, 3, 9}, it is the smallest:',opts:['Odd Prime Number','Odd Composite Number','Even Composite Number','Perfect Number'],ans:1,hint:'Check odd numbers: 1 (neither), 3 (prime), 5 (prime), 7 (prime), 9 (composite!).',rule:'9 is the smallest odd composite number.',bullets:['Factors of 9: 1, 3, 9 (3 factors)'],takeaway:'Smallest Odd Composite = 9'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'When you weigh apples on a digital scale and it stops cleanly at 1.25 kg, this finite decimal is called a:',opts:['Repeating Decimal','Terminating Decimal','Irrational Decimal','Non-terminating Decimal'],ans:1,hint:'The digits come to a clean stop ("terminate").',rule:'A Terminating Decimal has a finite number of digits after the decimal point.',bullets:['Real-Life Example: ₹12.50 or 1.25 kg stops cleanly → Terminating Decimal.'],takeaway:'Stops cleanly → Terminating Decimal'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'A submarine dives 250 meters below sea level (−250 m), while a helicopter hovers 250 meters above sea level (+250 m). Both have the same distance from sea level, known as their:',opts:['Reciprocal','Absolute Value','Prime Factor','Denominator'],ans:1,hint:'Distance is always positive: |−250| = |+250| = 250.',rule:'Absolute Value |x| measures distance from 0 regardless of direction.',bullets:['Real-Life Example: |−250 m| = 250 m and |+250 m| = 250 m.'],takeaway:'|−250| = 250 → Absolute Value'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'When Rational Numbers and Irrational Numbers are combined together, they fill every single point on a measuring ruler to form the:',opts:['Natural Numbers','Whole Numbers','Real Numbers','Integers'],ans:2,hint:'Denoted by ℝ.',rule:'Real Numbers (ℝ) include all Rational and Irrational numbers.',bullets:['Real-Life Example: Every possible length on a ruler (2 cm, 2.5 cm, √2 cm, π cm) is a Real Number.'],takeaway:'Rational + Irrational = Real Numbers (ℝ)'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'If a stadium holds 50,000 spectators, is 50,000 a Natural Number, Whole Number, Integer, or ALL three?',opts:['Only Natural','Only Whole','Only Integer','All three (Natural, Whole, and Integer)'],ans:3,hint:'50,000 is a positive counting number, so it sits inside all three sets!',rule:'Every Natural Number is automatically a Whole Number and an Integer.',bullets:['50,000 ∈ ℕ, 50,000 ∈ 𝕎, and 50,000 ∈ ℤ.'],takeaway:'50,000 belongs to ℕ, 𝕎, and ℤ'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'A clock face has numbers 1 through 12. How many of those 12 clock numbers are Prime?',opts:['4','5','6','7'],ans:1,hint:'Check 1 to 12: 2, 3, 5, 7, 11.',rule:'There are 5 prime numbers from 1 to 12: 2, 3, 5, 7, and 11.',bullets:['Primes on a clock: 2, 3, 5, 7, 11 → 5 primes (1 is NOT prime!).'],takeaway:'Primes from 1 to 12 → {2, 3, 5, 7, 11} (5 primes)'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'In a fraction p/q, why is q = 0 strictly forbidden (for example, sharing 10 chocolates among 0 people)?',opts:['Because the answer is 0','Because division by zero is undefined','Because 10 is even','Because q must be prime'],ans:1,hint:'No number times 0 can ever give 10.',rule:'Division by zero is undefined, so q ≠ 0 in every rational number p/q.',bullets:['10 ÷ 0 is undefined; 0 ÷ 10 = 0 is valid.'],takeaway:'q ≠ 0 because division by zero is undefined'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'Which symbol stands for the set of all Integers?',opts:['ℕ','𝕎','ℤ','ℚ'],ans:2,hint:'Comes from "Zahlen", the German word for numbers.',rule:'ℤ represents Integers, ℕ Natural, 𝕎 Whole, ℚ Rational, and ℝ Real.',bullets:['ℤ = {..., −2, −1, 0, 1, 2, ...}'],takeaway:'ℤ → Set of Integers'},
+  {level:'basic',topic:'Rational & Real Numbers',q:'You walk 2 kilometers and then another 1/2 kilometer (written as 2½ km). A whole number combined with a proper fraction is called a:',opts:['Proper Fraction','Improper Fraction','Mixed Fraction','Irrational Number'],ans:2,hint:'It "mixes" a whole number and a fraction.',rule:'A Mixed Fraction combines a whole number and a proper fraction.',bullets:['Real-Life Example: 2½ hours or 1¾ liters → Mixed Fractions.'],takeaway:'2 + 1/2 = 2½ → Mixed Fraction'},
+  {level:'basic',topic:'Natural, Whole & Integers',q:'Is every Whole Number a Natural Number?',opts:['Yes, always','No, because 0 is Whole but NOT Natural','Yes, except negative numbers','Only even whole numbers'],ans:1,hint:'Remember the extra number inside Whole Numbers!',rule:'0 belongs to Whole Numbers (𝕎) but NOT to Natural Numbers (ℕ).',bullets:['𝕎 has 0; ℕ starts at 1.'],takeaway:'0 ∈ 𝕎, 0 ∉ ℕ'},
+  {level:'basic',topic:'Prime, Composite & Parity',q:'If you add 1 to ANY even number (for example, 24 + 1 = 25), what kind of number do you always get?',opts:['Always Even','Always Odd','Always Prime','Always Composite'],ans:1,hint:'Even + 1 shifts one step past a pair.',rule:'Even + Odd = Odd (2k + 1 is always odd).',bullets:['Real-Life Example: 8 shoes + 1 extra shoe = 9 shoes (Odd).'],takeaway:'Even + 1 = Always Odd'},
+
+  // ================= INTERMEDIATE (30) =================
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'Two gears in a machine have 8 teeth and 15 teeth. Neither 8 nor 15 is prime, yet they share NO common factor other than 1 so every tooth meets every other tooth evenly! Numbers like 8 and 15 are called:',opts:['Twin Primes','Co-prime (Relatively Prime) Numbers','Composite Triplets','Perfect Squares'],ans:1,hint:'Their HCF (GCD) is 1.',rule:'Co-prime numbers have HCF = 1; they do not need to be prime themselves.',bullets:['Real-Life Example: Engineers use co-prime gear teeth (8 & 15) to prevent uneven wear!','Factors of 8: {1,2,4,8} | Factors of 15: {1,3,5,15} → HCF = 1'],takeaway:'HCF(8, 15) = 1 → Co-prime Numbers'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'Prime numbers like (11, 13) and (17, 19) sit side-by-side with only ONE even number between them (a gap of 2). They are known as:',opts:['Co-prime Pairs','Twin Primes','Even Primes','Square Primes'],ans:1,hint:'Primes separated by a difference of 2.',rule:'Twin Primes are pairs of primes (p, p + 2).',bullets:['Examples: (3, 5), (5, 7), (11, 13), (17, 19), (29, 31)'],takeaway:'Prime pair with gap 2 → Twin Primes'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'Think of Russian nesting dolls! Which order places the number sets from the SMALLEST inner doll to the LARGEST outer doll?',opts:['Real → Rational → Integer → Whole → Natural','Natural → Whole → Integer → Rational → Real','Whole → Natural → Integer → Rational → Real','Integer → Natural → Whole → Real → Rational'],ans:1,hint:'Start with {1, 2, 3...} and add 0, then negatives, then fractions, then irrationals.',rule:'ℕ ⊂ 𝕎 ⊂ ℤ ⊂ ℚ ⊂ ℝ.',bullets:['Natural {1,2..} ⊂ Whole {0,1,2..} ⊂ Integers {..−1,0,1..} ⊂ Rational {p/q} ⊂ Real'],takeaway:'ℕ ⊂ 𝕎 ⊂ ℤ ⊂ ℚ ⊂ ℝ'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'When you divide ₹10 equally among 3 friends on a calculator, you get ₹3.33333... forever. Because the digit 3 repeats endlessly, 3.333... is:',opts:['Irrational','Rational (equals 10/3)','An Integer','Undefined'],ans:1,hint:'Can 3.333... be written as a fraction p/q?',rule:'Non-terminating REPEATING decimals are always Rational Numbers.',bullets:['Real-Life Example: 1/3 = 0.333... and 10/3 = 3.333... are exact ratios → Rational!'],takeaway:'Non-terminating Repeating → Rational'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'A carpenter builds a square table of side 1 meter and measures its diagonal using Pythagoras’ theorem: √2 ≈ 1.4142135... Which number type is √2?',opts:['Rational Number','Irrational Number','Whole Number','Terminating Decimal'],ans:1,hint:'2 is not a perfect square.',rule:'The square root of any non-square positive integer is Irrational.',bullets:['√4 = 2 (Rational), √9 = 3 (Rational), but √2 and √3 are Irrational.'],takeaway:'√2 → Irrational Number'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'On a chilly winter night, Delhi is at −2°C while Shimla is at −7°C. Which inequality is mathematically true?',opts:['−7 > −2','−7 < −2','−7 = −2','−7 ≥ −2'],ans:1,hint:'Colder temperature means a smaller number.',rule:'On a number line, −7 lies to the left of −2, so −7 < −2.',bullets:['Real-Life Example: Owing ₹7 (−7) leaves you with less money than owing ₹2 (−2).'],takeaway:'−7 < −2'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'What is the GREATEST negative integer?',opts:['−100','−1','0','Does not exist'],ans:1,hint:'It is the negative integer closest to 0.',rule:'−1 is the largest negative integer.',bullets:['..., −4, −3, −2, −1 → −1 is furthest right among negative integers.'],takeaway:'Greatest Negative Integer = −1'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'If you count all Prime Numbers on a 1-to-100 Snakes & Ladders board, how many primes will you land on?',opts:['21','24','25','27'],ans:2,hint:'15 primes up to 50 + 10 primes from 51 to 100.',rule:'There are exactly 25 prime numbers between 1 and 100.',bullets:['1–50: 15 primes | 51–100: 10 primes | Total = 25 primes'],takeaway:'Primes from 1 to 100 = 25'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'Two adjacent house numbers on a street (like House #24 and House #25) are ALWAYS:',opts:['Both prime','Co-prime','Twin primes','Divisible by 2'],ans:1,hint:'Consecutive integers never share any factor larger than 1.',rule:'Any two consecutive integers n and n + 1 have HCF = 1, so they are always Co-prime.',bullets:['Real-Life Example: HCF(24, 25) = 1; HCF(100, 101) = 1.'],takeaway:'Consecutive integers → Always Co-prime'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'In school, we often use 22/7 for π in circle problems. Why is 22/7 Rational while true π is Irrational?',opts:['22/7 is an exact fraction of integers, whereas π is only approximated by 22/7','Both are irrational','22/7 is an integer','π stops after 2 decimal places'],ans:0,hint:'Check the digits of 22/7: 3.142857142857...',rule:'22/7 is a ratio of two integers (Rational), while π = 3.14159265... never repeats.',bullets:['22/7 repeats "142857" endlessly → Rational','π never repeats → Irrational'],takeaway:'22/7 is Rational | π is Irrational'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'In a game, you earn an ODD number of points in Round 1 and an ODD number of points in Round 2. Your total score after both rounds will ALWAYS be:',opts:['Odd','Even','Prime','Zero'],ans:1,hint:'Try 7 + 9 or 13 + 15.',rule:'Odd + Odd = Even.',bullets:['Real-Life Example: 5 + 3 = 8 (Even); 11 + 19 = 30 (Even).'],takeaway:'Odd + Odd = Even'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'If a machine packs an EVEN number of biscuits per box, no matter how many boxes you buy (odd or even), the total biscuits will ALWAYS be:',opts:['Odd','Even','Prime','A square number'],ans:1,hint:'Even × Any Integer = ?',rule:'Even × Any Integer = Even.',bullets:['Real-Life Example: 6 biscuits × 7 boxes = 42 biscuits (Even).'],takeaway:'Even × Any Integer = Even'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'Without dividing, how can you tell that 7/20 will produce a TERMINATING decimal on a receipt?',opts:['Because 7 is prime','Because the denominator 20 has ONLY 2s and 5s as prime factors (2² × 5)','Because 20 is even','Because 7 < 20'],ans:1,hint:'Our currency and base-10 system divide cleanly only by factors of 10 (2 and 5).',rule:'A reduced fraction p/q terminates iff q = 2ᵃ × 5ᵇ.',bullets:['7/20 = 35/100 = 0.35 (Terminates cleanly!)','1/3 has factor 3 in denominator → 0.333... (Repeats)'],takeaway:'Denominator = 2ᵃ × 5ᵇ → Terminating Decimal'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'Ancient Greek mathematicians called 6 a "Perfect Number" because its proper divisors (1, 2, and 3) add up to 6 itself! What is the NEXT Perfect Number after 6?',opts:['12','18','28','36'],ans:2,hint:'Check divisors of 28: 1 + 2 + 4 + 7 + 14.',rule:'28 is the second Perfect Number because 1 + 2 + 4 + 7 + 14 = 28.',bullets:['Proper divisors of 28: 1, 2, 4, 7, 14','Sum = 1 + 2 + 4 + 7 + 14 = 28'],takeaway:'6 and 28 → First two Perfect Numbers'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'A weather sensor triggers an alert whenever the temperature x satisfies |x| < 3°C (for integer readings). How many integer temperatures trigger the alert?',opts:['2','3','5','6'],ans:2,hint:'List integers strictly between −3°C and +3°C.',rule:'|x| < 3 gives {−2, −1, 0, 1, 2} — 5 integer values.',bullets:['−2°C, −1°C, 0°C, +1°C, +2°C → 5 temperatures'],takeaway:'|x| < 3 → 5 integers {−2, −1, 0, 1, 2}'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'Is 0 a Rational Number?',opts:['No, 0 cannot be written as a fraction','Yes, because 0 = 0/1 (and 0/5, 0/9...)','Yes, because 0 is irrational','Only in algebra'],ans:1,hint:'Check if p = 0 and q = 1 satisfies p/q with q ≠ 0.',rule:'0 is Rational because 0 = 0/1 where 0 and 1 are integers and 1 ≠ 0.',bullets:['0/1 = 0 → Valid p/q fraction'],takeaway:'0 = 0/1 → 0 is Rational'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'When a bank account notice says "Non-negative balance required", which set of integer balances is allowed?',opts:['{1, 2, 3, ...} (0 not allowed)','{0, 1, 2, 3, ...} (0 IS allowed)','{−1, −2, −3, ...}','Only ₹100+'],ans:1,hint:'"Non-negative" means NOT negative — so ₹0 balance is completely fine!',rule:'Non-negative integers = {0, 1, 2, 3, ...} (same as Whole Numbers).',bullets:['₹0 is not negative, so ₹0 is allowed!'],takeaway:'Non-negative Integers = {0, 1, 2, 3, ...}'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'How many Rational Numbers exist between 0 and 1 on a ruler?',opts:['None','9 (0.1 to 0.9)','99','Infinitely many'],ans:3,hint:'Between any two fractions you can always find their midpoint!',rule:'Between any two distinct rational numbers lie infinitely many rational numbers.',bullets:['0.5, 0.25, 0.125, 0.0625... you can keep dividing forever!'],takeaway:'Infinitely many rationals between any two numbers'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'Which of the following numbers looks prime at first glance, yet is actually PRIME?',opts:['51','57','61','63'],ans:2,hint:'Add digits to test divisibility by 3: 5+1=6, 5+7=12, 6+3=9.',rule:'51 = 3×17, 57 = 3×19, 63 = 7×9; only 61 has no factors other than 1 and 61.',bullets:['51 (÷3), 57 (÷3), 63 (÷3) are composite','61 is Prime!'],takeaway:'61 is Prime'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'Convert the repeating decimal 0.444... (0.4̄) into a simple fraction:',opts:['4/10','4/9','4/11','2/5'],ans:1,hint:'A single repeating digit d equals d/9.',rule:'0.444... = 4/9.',bullets:['Let x = 0.444... → 10x = 4.444... → 9x = 4 → x = 4/9'],takeaway:'0.444... = 4/9'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'Why is every Integer (like −12) also considered a Rational Number?',opts:['Because −12 = −12/1','Because −12 is negative','Because −12 has no decimal','Because −12 is even'],ans:0,hint:'Write −12 with denominator 1.',rule:'Every integer n equals n/1, which matches p/q with q = 1 ≠ 0.',bullets:['−12 = −12/1 ∈ ℚ'],takeaway:'n = n/1 → Every Integer is Rational'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'If p is a prime number greater than 2, what is (p + 1) ALWAYS?',opts:['Odd','Even','Prime','Divisible by 3'],ans:1,hint:'Every prime > 2 is odd; adding 1 to an odd number gives...',rule:'Every prime p > 2 is odd, so p + 1 is always even.',bullets:['3 + 1 = 4 (Even), 5 + 1 = 6 (Even), 11 + 1 = 12 (Even)'],takeaway:'Prime p > 2 is Odd ⇒ p + 1 is Always Even'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'You owe your friend ₹3/4 (−3/4). What amount must be added to clear your debt to ₹0 (its Additive Inverse)?',opts:['4/3','+3/4','−4/3','0'],ans:1,hint:'Debt (−3/4) + Payment (+3/4) = 0.',rule:'The additive inverse of −3/4 is +3/4.',bullets:['−3/4 + 3/4 = 0'],takeaway:'Additive Inverse of −3/4 → +3/4'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'What is the Multiplicative Inverse (Reciprocal) of −2/5?',opts:['2/5','−5/2','5/2','0'],ans:1,hint:'Keep the minus sign and flip numerator and denominator.',rule:'(−2/5) × (−5/2) = +1.',bullets:['Flip −2/5 → −5/2'],takeaway:'Reciprocal of −2/5 → −5/2'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'What is the ONLY set of three consecutive odd primes (p, p+2, p+4)?',opts:['(1, 3, 5)','(3, 5, 7)','(5, 7, 9)','(11, 13, 15)'],ans:1,hint:'In any other odd triplet, one number is always a multiple of 3.',rule:'(3, 5, 7) is the unique prime triplet of the form (p, p+2, p+4).',bullets:['(1,3,5) fails because 1 is not prime; (5,7,9) fails because 9 = 3×3'],takeaway:'(3, 5, 7) → Only (p, p+2, p+4) Prime Triplet'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'Which statement is FALSE?',opts:['Every Natural Number is a Rational Number','Every Integer is a Real Number','Every Whole Number is a Natural Number','Every Irrational Number is a Real Number'],ans:2,hint:'Check the number 0!',rule:'0 is a Whole Number, not a Natural Number.',bullets:['0 ∈ 𝕎, 0 ∉ ℕ'],takeaway:'False: Every Whole Number is a Natural Number'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'Which of these square roots simplifies to a RATIONAL number?',opts:['√10','√18','√49','√32'],ans:2,hint:'49 = 7 × 7 is a perfect square!',rule:'√49 = 7 = 7/1, which is a Rational Number.',bullets:['√49 = 7 (Rational); √10, √18, √32 are Irrational'],takeaway:'√49 = 7 → Rational'},
+  {level:'intermediate',topic:'Natural, Whole & Integers',q:'If a video game player loses 5 points three times in a row, their score change is 3 × (−5) = −15. The product of a positive integer and a negative integer is ALWAYS:',opts:['Positive','Negative','Zero','Irrational'],ans:1,hint:'(+) × (−) = (−).',rule:'Multiplying a positive integer by a negative integer always yields a negative integer.',bullets:['3 × (−5) = −15'],takeaway:'(+) × (−) = Always Negative'},
+  {level:'intermediate',topic:'Prime, Composite & Parity',q:'How many composite numbers are there between 1 and 10 (inclusive)?',opts:['4','5','6','7'],ans:1,hint:'Check 1..10: Primes are {2,3,5,7}, 1 is neither, so the rest are composite!',rule:'Composite numbers from 1 to 10 are {4, 6, 8, 9, 10} — 5 numbers.',bullets:['1 (neither) + 4 primes (2,3,5,7) + 5 composites (4,6,8,9,10) = 10'],takeaway:'{4, 6, 8, 9, 10} → 5 Composite Numbers'},
+  {level:'intermediate',topic:'Rational & Real Numbers',q:'A runner finishes a race in 11.4 seconds. Written as an improper fraction in lowest terms, 11.4 equals:',opts:['114/10','57/5','11/4','55/4'],ans:1,hint:'11.4 = 114/10, then divide top and bottom by 2.',rule:'11.4 = 114/10 = 57/5.',bullets:['114 ÷ 2 = 57; 10 ÷ 2 = 5 → 57/5'],takeaway:'11.4 = 57/5'},
+
+  // ================= ADVANCED (30) =================
+  {level:'advanced',topic:'Rational & Real Numbers',q:'You buy a exact ₹100 gift card and add a mysterious irrational bonus of √5 rupees. What type of number is your total balance (100 + √5)?',opts:['Rational','Irrational','An Integer','A Prime Number'],ans:1,hint:'Adding a rational number to an irrational number never cancels the endless decimal.',rule:'Rational + Irrational is ALWAYS Irrational.',bullets:['100 + √5 ≈ 102.2360679... (non-terminating, non-repeating)'],takeaway:'Rational + Irrational = Always Irrational'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'Two irrational lengths √2 meters and √8 meters are multiplied to find the area of a rectangle (√2 × √8). What type of number is the area?',opts:['Always Irrational','Rational (equals 4 m²)','Undefined','Negative'],ans:1,hint:'√2 × √8 = √16 = ?',rule:'The product of two irrational numbers CAN be rational! Here √2 × √8 = √16 = 4.',bullets:['√2 × √8 = √16 = 4 (Rational!)','Whereas √2 × √3 = √6 (Irrational)'],takeaway:'Irrational × Irrational → Can be Rational! (√2 × √8 = 4)'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'What happens when you multiply ZERO (a rational number) by π (an irrational number): 0 × π?',opts:['It stays Irrational','It equals 0 (Rational!)','It is undefined','It equals π'],ans:1,hint:'Zero times any real number is 0.',rule:'Non-zero Rational × Irrational is Irrational, but 0 × Irrational = 0 (Rational).',bullets:['0 × π = 0 = 0/1 (Rational)'],takeaway:'0 × Irrational = 0 (Rational)'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'Every composite number has a unique "Prime DNA" (for example, 84 = 2² × 3 × 7) that cybersecurity encryption relies on. This principle is called the:',opts:['Division Algorithm','Fundamental Theorem of Arithmetic','Commutative Law','Closure Property'],ans:1,hint:'Guarantees unique prime factorization for every integer > 1.',rule:'The Fundamental Theorem of Arithmetic states every integer > 1 factors uniquely into primes.',bullets:['Real-Life Example: Internet RSA encryption relies on the difficulty of finding huge prime factors!'],takeaway:'Unique Prime Factorization → Fundamental Theorem of Arithmetic'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'Cicadas (insects) emerge from underground every 13 or 17 years — both PRIME numbers — so predators with 2, 3, or 4-year cycles rarely sync up! Every prime > 3 has the algebraic form:',opts:['4k ± 1','6k ± 1','5k ± 1','3k ± 1'],ans:1,hint:'Check 13 = 6(2) + 1 and 17 = 6(3) − 1.',rule:'Every prime number greater than 3 can be written as 6k + 1 or 6k − 1.',bullets:['Real-Life Example: 13 = 6(2)+1; 17 = 6(3)−1; 23 = 6(4)−1'],takeaway:'Every prime > 3 has the form 6k ± 1'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'In a locker puzzle, all 100 lockers start closed. Student 1 toggles every locker, Student 2 toggles every 2nd, up to Student 100. Which lockers stay OPEN at the end?',opts:['Prime-numbered lockers','Even-numbered lockers','Perfect square lockers (1, 4, 9, 16... 100)','Odd-numbered lockers'],ans:2,hint:'A locker stays open only if toggled an ODD number of times (meaning an odd number of factors!).',rule:'Only Perfect Squares have an odd number of positive factors, so only square lockers stay open.',bullets:['Locker 16 has factors {1, 2, 4, 8, 16} → 5 toggles (Odd) → Stays OPEN!'],takeaway:'Perfect Squares → Odd number of factors → Open Lockers'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'People often guess 91 is prime because it does not end in 0, 2, 4, 5, 6, or 8 and its digits add to 10. Why is 91 actually COMPOSITE?',opts:['91 = 3 × 31','91 = 7 × 13','91 = 9 × 11','91 = 11 × 13'],ans:1,hint:'Divide 91 by 7.',rule:'91 = 7 × 13, so it has 4 factors: {1, 7, 13, 91}.',bullets:['7 × 13 = 91 → Composite!'],takeaway:'91 = 7 × 13 → Composite Trap!'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'A scientist measures a wavelength as 0.16666... meters (0.16̄). Express this exact value as a p/q fraction:',opts:['16/99','1/6','15/99','1/16'],ans:1,hint:'Let x = 0.1666..., then 100x − 10x = 16.666... − 1.666...',rule:'90x = 15 ⇒ x = 15/90 = 1/6.',bullets:['1/6 = 0.16666...'],takeaway:'0.16666... = 1/6'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'Without doing long division, after how many decimal places will 19 / (2⁵ × 5³) terminate?',opts:['3','5','8','15'],ans:1,hint:'The higher power between 2 and 5 controls the decimal places.',rule:'For p / (2ᵃ × 5ᵇ) in lowest terms, the decimal terminates after max(a, b) places.',bullets:['max(5, 3) = 5 decimal places (19 × 25 / 10⁵ = 0.00475)'],takeaway:'max(5, 3) = 5 decimal places'},
+  {level:'advanced',topic:'Natural, Whole & Integers',q:'A computer algorithm computes n² + n for any integer n. Why is the output GUARANTEED to be an EVEN number?',opts:['Because n² is always even','Because n² + n = n(n + 1), the product of two consecutive integers','Because n is always positive','Because 2 divides n'],ans:1,hint:'Between any two consecutive integers n and n+1, one MUST be even.',rule:'n(n + 1) is the product of two consecutive integers, so at least one factor is even.',bullets:['If n = 7: 7 × 8 = 56 (Even)','If n = −4: −4 × −3 = 12 (Even)'],takeaway:'n² + n = n(n + 1) → Always Even'},
+  {level:'advanced',topic:'Natural, Whole & Integers',q:'If n is ANY odd integer (like 3, 5, 7, 9), then (n² − 1) is ALWAYS divisible by:',opts:['6','8','12','16'],ans:1,hint:'Factor n² − 1 = (n − 1)(n + 1) — two consecutive EVEN numbers!',rule:'Two consecutive even integers always include one multiple of 2 and one multiple of 4, making their product divisible by 8.',bullets:['n = 3 → 3² − 1 = 8 (÷8)','n = 5 → 5² − 1 = 24 (÷8)','n = 7 → 7² − 1 = 48 (÷8)'],takeaway:'Odd n ⇒ n² − 1 is always divisible by 8'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'On a math test, Student A writes −4² and Student B writes (−4)². What are their respective values?',opts:['Both get +16','Both get −16','−4² = −16, while (−4)² = +16','−4² = +16, while (−4)² = −16'],ans:2,hint:'Exponents bind tighter than the minus sign unless parentheses enclose the −4.',rule:'−4² = −(4 × 4) = −16, whereas (−4)² = (−4) × (−4) = +16.',bullets:['−4² = −16','(−4)² = +16'],takeaway:'−4² = −16 | (−4)² = +16'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'In basic electrical engineering, trying to take √(−16) leads out of the Real Number System into:',opts:['Natural Numbers','Rational Numbers','Complex / Imaginary Numbers (4i)','Prime Numbers'],ans:2,hint:'No real number squared gives −16.',rule:'Square roots of negative numbers do not exist in ℝ; √(−16) = 4i (Imaginary).',bullets:['(+4)² = +16 and (−4)² = +16 → √(−16) ∉ ℝ'],takeaway:'√(−16) ∉ ℝ (Imaginary Number 4i)'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'Two buses leave a terminal together. Bus A returns every 14 minutes and Bus B every 15 minutes (Co-prime!). After how many minutes will they meet at the terminal again?',opts:['1 minute','29 minutes','210 minutes (14 × 15)','105 minutes'],ans:2,hint:'For co-prime numbers, LCM = a × b.',rule:'When HCF(a, b) = 1, LCM(a, b) = a × b.',bullets:['14 and 15 are co-prime → LCM = 14 × 15 = 210 minutes (3.5 hours)'],takeaway:'Co-prime (a, b) ⇒ LCM = a × b = 210'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'How many total positive factors does 72 (72 = 2³ × 3²) have?',opts:['6','10','12','15'],ans:2,hint:'Add 1 to each prime exponent and multiply: (3 + 1)(2 + 1).',rule:'Total factors of pᵃ · qᵇ = (a + 1)(b + 1).',bullets:['72 = 2³ × 3² → (3 + 1)(2 + 1) = 4 × 3 = 12 factors'],takeaway:'72 = 2³ × 3² → (3+1)(2+1) = 12 factors'},
+  {level:'advanced',topic:'Natural, Whole & Integers',q:'Which number set is CLOSED under all four basic operations (+, −, ×, and non-zero ÷)?',opts:['Natural Numbers (ℕ)','Whole Numbers (𝕎)','Integers (ℤ)','Rational Numbers (ℚ)'],ans:3,hint:'Integers fail when you divide 3 by 2.',rule:'Rational Numbers (ℚ) are closed under +, −, ×, and non-zero ÷.',bullets:['3/2 ∈ ℚ, whereas 3/2 ∉ ℤ'],takeaway:'ℚ is closed under +, −, ×, and non-zero ÷'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'Is 0.99999... (repeating forever) less than 1, or is it mathematically EQUAL to 1?',opts:['Slightly less than 1','Exactly equal to 1','Undefined','Equal to 9/10'],ans:1,hint:'Multiply 1/3 = 0.33333... by 3 on both sides.',rule:'0.99999... = 1 in the Real Number System (there is no real number between 0.9̄ and 1).',bullets:['1/3 = 0.333... ⇒ 3 × (1/3) = 3 × 0.333... ⇒ 1 = 0.999...'],takeaway:'0.99999... = 1'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'What is the sum of the first 5 Prime Numbers?',opts:['18','26','28','39'],ans:2,hint:'Remember: 1 is NOT prime! Start at 2.',rule:'2 + 3 + 5 + 7 + 11 = 28.',bullets:['First 5 primes: 2, 3, 5, 7, 11 → Sum = 28'],takeaway:'2 + 3 + 5 + 7 + 11 = 28'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'If a prime number p divides the square of an integer a² (for instance, 5 divides 100 = 10²), then p MUST also divide:',opts:['a + 1','a','a − 1','2a + 1'],ans:1,hint:'Euclid’s Lemma for prime divisors.',rule:'If prime p | a², then p | a.',bullets:['5 divides 10² (100), so 5 also divides 10.'],takeaway:'Prime p | a² ⇒ p | a'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'Which decimal below represents an IRRATIONAL number?',opts:['0.25252525...','0.123123123...','0.101001000100001...','0.875'],ans:2,hint:'Look for the decimal where the gap of zeros keeps growing so no fixed block ever repeats.',rule:'0.1010010001... is non-terminating and non-repeating, making it Irrational.',bullets:['0.252525... = 25/99 (Rational)','0.1010010001... never repeats a fixed pattern → Irrational'],takeaway:'0.1010010001... → Irrational'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'What is the smallest positive integer divisible by EVERY whole number from 1 to 10?',opts:['1,260','2,520','5,040','10,080'],ans:1,hint:'LCM(1..10) = 2³ × 3² × 5 × 7.',rule:'8 × 9 × 5 × 7 = 2,520.',bullets:['2,520 divides cleanly by 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10!'],takeaway:'LCM(1..10) = 2,520'},
+  {level:'advanced',topic:'Natural, Whole & Integers',q:'Two submarines are at depths a = −30 m and b = −10 m (so a < b < 0). Which inequality is true for their squares?',opts:['a² < b²','a² > b²','a² = b²','a + b > 0'],ans:1,hint:'(−30)² = 900 and (−10)² = 100.',rule:'For negative numbers, a < b < 0 implies |a| > |b|, hence a² > b².',bullets:['(−30)² = 900 > (−10)² = 100'],takeaway:'a < b < 0 ⇒ a² > b²'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'If x is an Irrational Number, what can you say about its reciprocal 1/x?',opts:['Always Rational','Always Irrational','Always an Integer','Always 0'],ans:1,hint:'If 1/x were p/q, then x would be q/p (rational!).',rule:'The reciprocal of an irrational number is always irrational.',bullets:['1/√3 = √3/3 (Irrational)'],takeaway:'x Irrational ⇒ 1/x is Always Irrational'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'What is the largest 2-digit Prime Number?',opts:['91','93','97','99'],ans:2,hint:'99 = 9×11, 97 is prime, 93 = 3×31, 91 = 7×13.',rule:'97 is the largest 2-digit prime number.',bullets:['97 has only factors 1 and 97'],takeaway:'Largest 2-digit Prime = 97'},
+  {level:'advanced',topic:'Natural, Whole & Integers',q:'Why is 0⁰ called an "Indeterminate Form" in mathematics?',opts:['Because 0⁰ = 0','Because 0⁰ = 1','Because a⁰ = 1 clashes with 0ⁿ = 0','Because 0 is negative'],ans:2,hint:'Two fundamental exponent rules give conflicting answers at 0⁰.',rule:'a⁰ = 1 (for a ≠ 0) conflicts with 0ⁿ = 0 (for n > 0), making 0⁰ indeterminate.',bullets:['In algebra/calculus limits, 0⁰ is indeterminate without context'],takeaway:'0⁰ → Indeterminate Form'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'Which number lies strictly between √3 (≈ 1.732) and √5 (≈ 2.236)?',opts:['1.5','2 (a Natural, Whole, Integer & Rational number)','2.5','√2'],ans:1,hint:'√4 = 2 sits right between √3 and √5!',rule:'√3 < √4 < √5 ⇒ 1.732 < 2 < 2.236.',bullets:['2 is Rational and sits right between irrational √3 and √5'],takeaway:'√3 < 2 < √5'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'How many prime numbers are there in the entire infinite Number System?',opts:['25','1,000','1,000,000','Infinitely many'],ans:3,hint:'Euclid proved there is never a "last" prime number.',rule:'There are infinitely many prime numbers.',bullets:['Multiply all known primes and add 1 — a new prime factor always emerges!'],takeaway:'Infinitely many Prime Numbers'},
+  {level:'advanced',topic:'Natural, Whole & Integers',q:'If |k − 7| = 0, which number families does k belong to?',opts:['Only Natural Numbers','Natural, Whole, Integer, Rational, Real, AND Prime!','Only Irrational Numbers','Only Composite Numbers'],ans:1,hint:'|k − 7| = 0 means k = 7.',rule:'k = 7 is simultaneously Natural, Whole, Integer, Rational, Real, and Prime.',bullets:['7 ∈ ℕ ⊂ 𝕎 ⊂ ℤ ⊂ ℚ ⊂ ℝ, and 7 is Prime!'],takeaway:'k = 7 → Fits ℕ, 𝕎, ℤ, ℚ, ℝ & Prime'},
+  {level:'advanced',topic:'Rational & Real Numbers',q:'In set theory, which infinite set has the EXACT SAME countably infinite size as Natural Numbers (ℕ)?',opts:['Irrational Numbers','Real Numbers (ℝ)','Rational Numbers (ℚ)','Points in a square'],ans:2,hint:'Georg Cantor proved every fraction p/q can be listed one-by-one.',rule:'Rational Numbers (ℚ) and Integers (ℤ) are countably infinite like ℕ, whereas ℝ is uncountable.',bullets:['ℕ, 𝕎, ℤ, ℚ = Countably Infinite','ℝ = Uncountably Infinite'],takeaway:'ℕ, ℤ, and ℚ are Countably Infinite'},
+  {level:'advanced',topic:'Prime, Composite & Parity',q:'What is the sum of all Even Prime Numbers?',opts:['0','2','4','Infinite'],ans:1,hint:'Remember how many even prime numbers exist in total!',rule:'2 is the ONLY even prime number, so the sum is simply 2.',bullets:['Only even prime = 2 → Sum = 2'],takeaway:'Sum of all Even Primes = 2'}
+];
+
+let selectedLevel = 'basic';
+let quizPool = [];
+let currentIdx = 0;
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+let timerInterval = null;
+let secondsLeft = 0;
+let startTime = 0;
+let userHistory = [];
+let currentAnswered = false;
+
+const levelPills = document.querySelectorAll('#levelPills .pill-btn');
+const countSelect = document.getElementById('countSelect');
+const syncNote = document.getElementById('syncNote');
+
+function setActiveLevelPill(lvl) {
+  selectedLevel = lvl;
+  levelPills.forEach(b => {
+    b.classList.toggle('active', b.dataset.level === lvl);
+  });
+}
+
+levelPills.forEach(btn => {
+  btn.addEventListener('click', () => {
+    setActiveLevelPill(btn.dataset.level);
+    // Sync countSelect sensibly when user switches level
+    if (btn.dataset.level === 'adaptive' && countSelect.value === '30') {
+      countSelect.value = '90';
+      syncNote.textContent = '✅ Adaptive All-90 Mode selected: Basic (30) → Intermediate (30) → Advanced (30).';
+    } else if (btn.dataset.level !== 'adaptive' && countSelect.value === '90') {
+      countSelect.value = '30';
+      syncNote.textContent = `✅ ${btn.dataset.level.charAt(0).toUpperCase() + btn.dataset.level.slice(1)} Section selected (30 Questions).`;
+    }
+  });
+});
+
+// Auto-switch to Adaptive when user selects 90 questions so they always get all 90!
+countSelect.addEventListener('change', () => {
+  if (countSelect.value === '90') {
+    setActiveLevelPill('adaptive');
+    syncNote.textContent = '✅ 90 Questions selected — automatically switched to Adaptive (Basic + Intermediate + Advanced = 90)!';
+  } else {
+    syncNote.textContent = `✅ Ready: ${countSelect.value} Questions selected.`;
+  }
+});
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  const count = parseInt(countSelect.value, 10);
+  const mins = parseInt(document.getElementById('timeSelect').value, 10);
+
+  // If user chose 90 questions, ensure full 90-question pool across all 3 levels
+  if (count === 90 && selectedLevel !== 'adaptive') {
+    setActiveLevelPill('adaptive');
+  }
+
+  let filtered;
+  if (selectedLevel === 'adaptive' || count > 30) {
+    const b = shuffle(QUESTION_BANK.filter(q => q.level === 'basic'));
+    const m = shuffle(QUESTION_BANK.filter(q => q.level === 'intermediate'));
+    const h = shuffle(QUESTION_BANK.filter(q => q.level === 'advanced'));
+    filtered = [...b, ...m, ...h];
+  } else {
+    filtered = shuffle(QUESTION_BANK.filter(q => q.level === selectedLevel));
+  }
+
+  quizPool = filtered.slice(0, Math.min(count, filtered.length));
+  currentIdx = 0;
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  userHistory = [];
+  startTime = Date.now();
+
+  document.body.classList.add('light-mode');
+  document.getElementById('lobbyScreen').classList.add('hide');
+  document.getElementById('quizScreen').classList.remove('hide');
+
+  if (mins > 0) {
+    secondsLeft = mins * 60;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimerDisplay();
+      if (secondsLeft <= 0) finishQuiz();
+    }, 1000);
+  } else {
+    document.getElementById('timerBadge').textContent = '⏱ Unlimited';
+  }
+
+  renderQuestion();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  document.getElementById('timerBadge').textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function renderQuestion() {
+  currentAnswered = false;
+  const item = quizPool[currentIdx];
+  const total = quizPool.length;
+  const pct = Math.round((currentIdx / total) * 100);
+
+  const lvlMap = { basic: 'Level 1: Basic', intermediate: 'Level 2: Intermediate', advanced: 'Level 3: Advanced' };
+  document.getElementById('progLabel').textContent = `${lvlMap[item.level]} • Question ${currentIdx + 1} of ${total}`;
+  document.getElementById('progPct').textContent = `${pct}%`;
+  document.getElementById('progFill').style.width = `${pct}%`;
+  document.getElementById('topicLabel').textContent = `🎓 ${item.topic}`;
+  document.getElementById('qText').textContent = item.q;
+  document.getElementById('hintBox').classList.add('hide');
+  document.getElementById('expBox').classList.add('hide');
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('nextBtn').textContent = currentIdx === total - 1 ? 'Finish & View Score Card →' : 'Next Question →';
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  item.opts.forEach((optText, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-circle">${letters[idx]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectOption(idx, btn);
+    container.appendChild(btn);
+  });
+}
+
+function selectOption(chosenIdx, btnEl) {
+  if (currentAnswered) return;
+  currentAnswered = true;
+
+  const item = quizPool[currentIdx];
+  const buttons = document.querySelectorAll('.opt-btn');
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === item.ans) b.classList.add('correct');
+  });
+
+  const isCorrect = chosenIdx === item.ans;
+  if (isCorrect) {
+    score++;
+    streak++;
+    if (streak > bestStreak) bestStreak = streak;
+  } else {
+    btnEl.classList.add('wrong');
+    streak = 0;
+  }
+
+  document.getElementById('streakBadge').textContent = `🔥 ${streak} Streak`;
+  userHistory.push({
+    q: item.q,
+    level: item.level,
+    topic: item.topic,
+    your: item.opts[chosenIdx],
+    correct: item.opts[item.ans],
+    isCorrect,
+    rule: item.rule,
+    bullets: item.bullets,
+    takeaway: item.takeaway
+  });
+
+  document.getElementById('expRule').innerHTML = `<strong>${isCorrect ? '✅ Spot On!' : '❌ Correct Answer: ' + item.opts[item.ans]}</strong> — ${item.rule}`;
+  const ul = document.getElementById('expBullets');
+  ul.innerHTML = item.bullets.map(b => `<li>${b}</li>`).join('');
+  document.getElementById('expTakeaway').textContent = item.takeaway;
+  document.getElementById('expBox').classList.remove('hide');
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function toggleHint() {
+  const hb = document.getElementById('hintBox');
+  hb.textContent = '💡 Hint: ' + quizPool[currentIdx].hint;
+  hb.classList.toggle('hide');
+}
+
+function skipQuestion() {
+  if (!currentAnswered) {
+    const item = quizPool[currentIdx];
+    userHistory.push({
+      q: item.q,
+      level: item.level,
+      topic: item.topic,
+      your: 'Skipped',
+      correct: item.opts[item.ans],
+      isCorrect: false,
+      rule: item.rule,
+      bullets: item.bullets,
+      takeaway: item.takeaway
+    });
+  }
+  nextQuestion();
+}
+
+function nextQuestion() {
+  if (currentIdx + 1 < quizPool.length) {
+    currentIdx++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  if (timerInterval) clearInterval(timerInterval);
+  document.body.classList.remove('light-mode');
+  document.getElementById('quizScreen').classList.add('hide');
+  document.getElementById('resultScreen').classList.remove('hide');
+
+  const attemptedTotal = userHistory.length || quizPool.length;
+  const pct = attemptedTotal ? Math.round((score / attemptedTotal) * 100) : 0;
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  const student = document.getElementById('studentName').value.trim() || 'Student';
+
+  document.getElementById('studentBadge').textContent = `👤 ${student} • Quiz Completed!`;
+  document.getElementById('finalPct').textContent = `${pct}%`;
+  document.getElementById('finalRaw').textContent = `SCORE: ${score}/${attemptedTotal}`;
+  document.getElementById('rankTitle').textContent = pct >= 80 ? '⭐ Number System Master' : pct >= 50 ? '🚀 Number Concept Builder' : '📘 Number Foundation Explorer';
+  document.getElementById('timeSummary').textContent = `Accuracy: ${pct}% • Time Taken: ${mins}m ${secs}s`;
+
+  document.getElementById('statCorrect').textContent = score;
+  document.getElementById('statWrong').textContent = attemptedTotal - score;
+  document.getElementById('statPoints').textContent = score * 10;
+  document.getElementById('statStreak').textContent = bestStreak;
+
+  const topics = ['Natural, Whole & Integers', 'Prime, Composite & Parity', 'Rational & Real Numbers'];
+  const topicBars = document.getElementById('topicBars');
+  topicBars.innerHTML = '';
+  topics.forEach(t => {
+    const items = userHistory.filter(h => h.topic === t);
+    const tTotal = items.length;
+    const tCorrect = items.filter(h => h.isCorrect).length;
+    const tPct = tTotal ? Math.round((tCorrect / tTotal) * 100) : 0;
+    const tag = tPct >= 80 ? 'Mastered' : tPct >= 50 ? 'Proficient' : 'Needs Practice';
+    topicBars.innerHTML += `
+      <div class="mastery-row">
+        <div class="mastery-head"><span>${t} (${tCorrect}/${tTotal})</span><span style="color:#00D2FF;">${tPct}% ${tag}</span></div>
+        <div class="mastery-bar"><div class="mastery-fill" style="width:${tPct}%"></div></div>
+      </div>`;
+  });
+
+  // Compact 2-column review cards with explanation + example + takeaway
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = userHistory.map((h, i) => `
+    <div class="review-item">
+      <div>
+        <div style="font-size:10px;font-weight:700;color:#38BDF8;text-transform:uppercase;letter-spacing:0.4px;">Q${i+1} • ${h.level} • ${h.topic}</div>
+        <div style="font-weight:700;color:#FFFFFF;margin:3px 0 4px;font-size:12.5px;">${h.q}</div>
+        <div style="font-size:11.5px;">Your: <strong style="color:${h.isCorrect ? '#4ADE80' : '#F87171'};">${h.your}</strong> | Ans: <strong style="color:#4ADE80;">${h.correct}</strong></div>
+      </div>
+      <div class="review-exp-box">
+        <div><strong style="color:#FFD600;">💡 Explanation:</strong> ${h.rule}</div>
+        <ul class="review-bullets">${h.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="review-takeaway">📌 ${h.takeaway}</div>
+      </div>
+    </div>`).join('');
+
+  const quotes = [
+    { text: '“Pure mathematics is, in its way, the poetry of logical ideas — master the language of numbers, and every problem becomes clear.”', author: '— Albert Einstein & BrainGrid Academy' },
+    { text: '“Mathematics is not about numbers, equations, or algorithms: it is about understanding the language behind them.”', author: '— William Paul Thurston • BrainGrid Academy' },
+    { text: '“Do not worry about your difficulties in Mathematics; once you master the basics, your foundation becomes unshakable.”', author: '— BrainGrid Academy • Build Strong Mathematical Thinking' }
+  ];
+  const chosenQuote = quotes[Math.floor(Math.random() * quotes.length)];
+  document.getElementById('quoteText').textContent = chosenQuote.text;
+  document.getElementById('quoteAuthor').textContent = chosenQuote.author;
+
+  window.reportMeta = {
+    student,
+    score,
+    total: attemptedTotal,
+    pct,
+    points: score * 10,
+    bestStreak,
+    timeStr: `${mins}m ${secs}s`,
+    rank: document.getElementById('rankTitle').textContent,
+    quote: `${chosenQuote.text} ${chosenQuote.author}`
+  };
+}
+
+function downloadTXTReport() {
+  const m = window.reportMeta;
+  const header = [
+    '====================================================================',
+    '        BRAINGRID ACADEMY — EPISODE 02: NUMBER SYSTEM REPORT        ',
+    '               Build Strong Mathematical Thinking                   ',
+    '====================================================================',
+    `Student Name : ${m.student}`,
+    `Score        : ${m.score} / ${m.total} (${m.pct}%)`,
+    `Points       : ${m.points} pts | Best Streak: ${m.bestStreak}`,
+    `Time Taken   : ${m.timeStr}`,
+    `Achievement  : ${m.rank}`,
+    '====================================================================\n'
+  ].join('\n');
+
+  const body = userHistory.map((h, i) => {
+    const bulletLines = h.bullets.map(b => `   • ${b}`).join('\n');
+    return `Q${i+1} [${h.level.toUpperCase()} | ${h.topic}]\nQuestion: ${h.q}\nYour Answer: ${h.your}  |  Correct Answer: ${h.correct}\nExplanation: ${h.rule}\n${bulletLines}\nKey Takeaway: ${h.takeaway}\n--------------------------------------------------------------------`;
+  }).join('\n');
+
+  const blob = new Blob([header + body], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `BrainGrid_Ep02_Report_${m.student.replace(/\s+/g,'_')}.txt`;
+  a.click();
+}
+
+function downloadPDFReport() {
+  const m = window.reportMeta;
+  const printWin = window.open('', '_blank', 'width=960,height=720');
+  const cardsHtml = userHistory.map((h, i) => `
+    <div class="card">
+      <div class="q-meta">Q${i+1} • ${h.level.toUpperCase()} • ${h.topic}</div>
+      <div class="q-title">${h.q}</div>
+      <div class="ans-row">
+        Your: <strong style="color:${h.isCorrect ? '#16A34A' : '#DC2626'};">${h.your}</strong> &nbsp;|&nbsp;
+        Correct: <strong style="color:#16A34A;">${h.correct}</strong>
+      </div>
+      <div class="exp-mini">
+        <strong>💡 Explanation:</strong> ${h.rule}
+        <ul>${h.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="takeaway">📌 ${h.takeaway}</div>
+      </div>
+    </div>
+  `).join('');
+
+  printWin.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>BrainGrid Episode 02 Score Card & Solutions</title>
+      <style>
+        @page { size: A4; margin: 10mm; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; margin: 0; padding: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .banner { background: linear-gradient(135deg, #0B1633 0%, #172B5E 100%); color: #FFFFFF; padding: 14px 18px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 3px solid #FFD600; }
+        .brand-left { display: flex; align-items: center; gap: 10px; }
+        .logo-pill { width: 38px; height: 38px; border-radius: 50%; background: #081026; border: 2px solid #00D2FF; color: #FFD600; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+        .banner h1 { margin: 0; color: #FFD600; font-size: 18px; letter-spacing: -0.3px; }
+        .banner p { margin: 2px 0 0; color: #38BDF8; font-size: 11px; font-weight: 600; }
+        .badge-right { background: #FFD600; color: #0B1633; font-weight: 800; font-size: 11px; padding: 5px 11px; border-radius: 999px; }
+        .summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #EFF6FF; border: 1.5px solid #93C5FD; border-radius: 9px; padding: 8px 10px; margin-bottom: 12px; text-align: center; }
+        .sum-box small { display: block; font-size: 9.5px; color: #475569; text-transform: uppercase; font-weight: 700; }
+        .sum-box strong { font-size: 13px; color: #0B1633; }
+        .grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .card { border: 1px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; break-inside: avoid; page-break-inside: avoid; background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; }
+        .q-meta { font-size: 8.5px; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 0.3px; }
+        .q-title { font-size: 10.5px; font-weight: 700; color: #0F172A; margin: 2px 0 4px; line-height: 1.3; }
+        .ans-row { font-size: 9.5px; margin-bottom: 4px; }
+        .exp-mini { font-size: 9px; line-height: 1.3; color: #1E293B; background: #FEFCE8; border-left: 2.5px solid #EAB308; padding: 5px 7px; border-radius: 4px; }
+        .exp-mini ul { margin: 2px 0 2px 13px; padding: 0; }
+        .exp-mini li { margin-bottom: 1px; }
+        .takeaway { font-weight: 700; color: #1E3A8A; margin-top: 2px; font-size: 9px; }
+        .quote-card {
+    background: linear-gradient(135deg, rgba(18, 33, 71, 0.95) 0%, rgba(11, 22, 51, 0.95) 100%);
+    border: 1px solid rgba(255, 214, 0, 0.4);
+    border-left: 4px solid var(--yellow);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .quote-text {
+    font-size: 14.5px;
+    font-style: italic;
+    font-weight: 600;
+    color: #F8FAFC;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .quote-author {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--yellow);
+    letter-spacing: 0.4px;
+  }
+</style>
+    </head>
+    <body>
+      <div class="banner">
+        <div class="brand-left">
+          <div class="logo-pill">π√x²</div>
+          <div>
+            <h1>BrainGrid • Episode 02: Number System Vocabulary</h1>
+            <p>Build Strong Mathematical Thinking • Official Score Card &amp; Answer Sheet</p>
+          </div>
+        </div>
+        <div class="badge-right">${m.rank}</div>
+      </div>
+      <div class="summary">
+        <div class="sum-box"><small>Student</small><strong>${m.student}</strong></div>
+        <div class="sum-box"><small>Score</small><strong>${m.score} / ${m.total}</strong></div>
+        <div class="sum-box"><small>Accuracy</small><strong>${m.pct}%</strong></div>
+        <div class="sum-box"><small>Points</small><strong>${m.points} pts</strong></div>
+        <div class="sum-box"><small>Time Taken</small><strong>${m.timeStr}</strong></div>
+      </div>
+      <div class="grid-2col">
+        ${cardsHtml}
+      </div>
+      <div style="margin-top:12px;padding:8px 12px;background:#0B1633;color:#FFD600;border-radius:8px;text-align:center;font-size:10px;font-style:italic;font-weight:600;">
+        ${m.quote}
+      </div>
+      <script>window.onload = function() { window.print(); };<\/script>
+    </body>
+    </html>
+  `);
+  printWin.document.close();
+}
+
+function shareWhatsApp() {
+  const m = window.reportMeta;
+  const msg = encodeURIComponent(`🏆 I scored ${m.pct}% (${m.score}/${m.total}) on the BrainGrid Episode 02: Number System Vocabulary Quiz! 🧠✨ Can you beat my score?`);
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
